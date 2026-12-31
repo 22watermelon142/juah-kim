@@ -572,12 +572,20 @@
       ctx.restore();
     }
 
-    // Girl & Cute Small Pet Pig balancing on top (no speech bubbles!)
+    // Juah in the center with her brownish Pomeranian (left) and cute pet pig (right)!
     if (stack.length > 0) {
       const top = stack[stack.length - 1];
       const surfaceY = top.y - top.h / 2 + 1;
-      const girlX = top.x - 16;
-      const pigX = top.x + 24;
+      const pomX = top.x - 36;
+      const girlX = top.x;
+      const pigX = top.x + 36;
+
+      window.ArchCharacters.drawPomeranian(ctx, pomX, surfaceY, {
+        mood: charMood,
+        time,
+        jumpOffset: charJump * 0.95,
+        theme: currentTheme
+      });
 
       window.ArchCharacters.drawGirl(ctx, girlX, surfaceY, {
         mood: charMood,
@@ -590,7 +598,7 @@
       window.ArchCharacters.drawPig(ctx, pigX, surfaceY, {
         mood: charMood,
         time,
-        jumpOffset: charJump * 0.92,
+        jumpOffset: charJump * 0.9,
         hasHardHat: blocksPlaced >= 5,
         theme: currentTheme
       });
