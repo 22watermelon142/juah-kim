@@ -74,61 +74,68 @@ window.ArchCharacters = (function () {
     drawShoe(-legSpread, -1);
     drawShoe(legSpread, 1);
 
-    // --- BLACK PANTS ---
-    ctx.fillStyle = '#202229';
+    // --- RELAXED WIDE-LEG BLACK PANTS ---
+    ctx.fillStyle = '#1b1d24';
     ctx.strokeStyle = outline;
     ctx.lineWidth = 1.8;
-    // Left leg
+    // Left wide leg
     ctx.beginPath();
-    ctx.roundRect(-legSpread - 4.5, -24, 9, 17, 4);
+    ctx.roundRect(-legSpread - 5.5, -24, 11.5, 18, 3.5);
     ctx.fill();
     ctx.stroke();
-    // Right leg
+    // Right wide leg
     ctx.beginPath();
-    ctx.roundRect(legSpread - 4.5, -24, 9, 17, 4);
+    ctx.roundRect(legSpread - 6, -24, 11.5, 18, 3.5);
     ctx.fill();
     ctx.stroke();
-    // Subtle dark-grey seam highlight
-    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-    ctx.lineWidth = 1.2;
+    // Subtle crease highlight
+    ctx.strokeStyle = 'rgba(255,255,255,0.11)';
+    ctx.lineWidth = 1.1;
     ctx.beginPath();
-    ctx.moveTo(-legSpread - 1, -21);
-    ctx.lineTo(-legSpread - 1, -10);
-    ctx.moveTo(legSpread - 1, -21);
-    ctx.lineTo(legSpread - 1, -10);
+    ctx.moveTo(-legSpread - 1.2, -21);
+    ctx.lineTo(-legSpread - 1.2, -9);
+    ctx.moveTo(legSpread - 1.2, -21);
+    ctx.lineTo(legSpread - 1.2, -9);
     ctx.stroke();
 
-    // --- BACK HAIR (Medium-length black hair to shoulders!) ---
-    const headY = -52 + breathe;
+    // --- BACK HAIR & CUTE MESSY SIDE BUN (Black hair tucked into scarf!) ---
+    const headY = -53 + breathe;
     ctx.fillStyle = '#1b1a21';
     ctx.strokeStyle = outline;
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = 1.7;
+
+    // Cute messy bun peeking out on the upper-left side (just like her photo!)
     ctx.beginPath();
-    ctx.moveTo(-17, headY - 4);
-    ctx.quadraticCurveTo(-21, headY + 12, -18, headY + 23); // shoulder length!
-    ctx.quadraticCurveTo(-10, headY + 26, 0, headY + 25);
-    ctx.quadraticCurveTo(10, headY + 26, 18, headY + 23);
-    ctx.quadraticCurveTo(21, headY + 12, 17, headY - 4);
+    ctx.ellipse(-14.5, headY - 7.5, 5.2, 4.4, -0.45, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Soft shoulder-length back hair tucked into the cozy scarf
+    ctx.beginPath();
+    ctx.moveTo(-15.5, headY - 4);
+    ctx.quadraticCurveTo(-18, headY + 9, -15, headY + 18);
+    ctx.quadraticCurveTo(0, headY + 21, 15, headY + 18);
+    ctx.quadraticCurveTo(18, headY + 9, 15.5, headY - 4);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    // --- WHITE PUFFER JACKET (Cozy quilted baffles!) ---
+    // --- WARM CREAM-WHITE PUFFER JACKET ---
     const bodyY = -43 + breathe * 0.7;
 
-    // Puffer arms (behind/beside torso)
+    // Puffer arms
     const armAngle =
       mood === 'wobble' ? -0.95 + Math.sin(t * 16) * 0.25 :
       mood === 'celebrate' ? -2.2 + Math.sin(t * 12) * 0.2 :
       mood === 'fall' ? -2.5 :
-      0.35 + Math.sin(t * 3.2) * 0.06;
+      0.32 + Math.sin(t * 3.2) * 0.06;
 
     const drawPufferArm = (side) => {
       ctx.save();
-      ctx.translate(side * 13, bodyY + 6);
+      ctx.translate(side * 13.5, bodyY + 6);
       ctx.rotate(side * armAngle);
-      // Puffy white sleeve
-      ctx.fillStyle = '#f8f9fc';
+      // Warm cream-white puffy sleeve
+      ctx.fillStyle = '#f6efe4';
       ctx.strokeStyle = outline;
       ctx.lineWidth = 1.8;
       ctx.beginPath();
@@ -136,16 +143,16 @@ window.ArchCharacters = (function () {
       ctx.fill();
       ctx.stroke();
       // Sleeve baffle stitch
-      ctx.strokeStyle = '#d3dae6';
+      ctx.strokeStyle = '#d8cdbc';
       ctx.lineWidth = 1.3;
       ctx.beginPath();
       ctx.moveTo(-4, 6);
       ctx.lineTo(4, 6);
       ctx.stroke();
       // Cute hand
-      ctx.fillStyle = '#f8d5b8';
+      ctx.fillStyle = '#f5cfb2';
       ctx.beginPath();
-      ctx.arc(0, 16, 3.6, 0, Math.PI * 2);
+      ctx.arc(0, 16, 3.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = outline;
       ctx.lineWidth = 1.4;
@@ -156,23 +163,23 @@ window.ArchCharacters = (function () {
     drawPufferArm(-1);
     drawPufferArm(1);
 
-    // Main puffer torso (rounded cozy silhouette)
-    ctx.fillStyle = '#ffffff';
+    // Main cream-white puffer torso
+    ctx.fillStyle = '#faf4ea';
     ctx.strokeStyle = outline;
     ctx.lineWidth = 1.9;
     ctx.beginPath();
-    ctx.roundRect(-14.5, bodyY, 29, 24, 10);
+    ctx.roundRect(-14.5, bodyY, 29, 23, 9);
     ctx.fill();
     ctx.stroke();
 
-    // Soft cool-blue winter shading on puffer bottom
-    ctx.fillStyle = 'rgba(210, 224, 242, 0.45)';
+    // Soft warm shading on puffer bottom
+    ctx.fillStyle = 'rgba(218, 204, 184, 0.45)';
     ctx.beginPath();
-    ctx.roundRect(-13, bodyY + 14, 26, 8.5, 6);
+    ctx.roundRect(-13, bodyY + 13, 26, 8.5, 6);
     ctx.fill();
 
-    // Quilted horizontal puffer jacket seams
-    ctx.strokeStyle = '#cfd8e6';
+    // Quilted horizontal puffer seams
+    ctx.strokeStyle = '#d8cdbc';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(-13, bodyY + 8);
@@ -181,38 +188,71 @@ window.ArchCharacters = (function () {
     ctx.quadraticCurveTo(0, bodyY + 18, 13.5, bodyY + 16);
     ctx.stroke();
 
-    // Center zipper line
-    ctx.strokeStyle = '#9aa8ba';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(0, bodyY + 2);
-    ctx.lineTo(0, bodyY + 23);
-    ctx.stroke();
+    // --- CHUNKY CREAM FRINGED WINTER SCARF (Signature look from her photo!) ---
+    const scarfY = bodyY + 1;
 
-    // Cozy puffed white collar
-    ctx.fillStyle = '#ffffff';
+    // Two long hanging scarf tails down the front of the jacket
+    ctx.fillStyle = '#f4ebdc';
     ctx.strokeStyle = outline;
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.5;
+    // Left longer scarf panel
     ctx.beginPath();
-    ctx.ellipse(0, bodyY + 1, 9.5, 4.2, 0, 0, Math.PI * 2);
+    ctx.roundRect(-9.5, scarfY + 5, 9, 20, 2.5);
+    ctx.fill();
+    ctx.stroke();
+    // Right scarf panel
+    ctx.beginPath();
+    ctx.roundRect(1, scarfY + 5, 8.5, 16, 2.5);
     ctx.fill();
     ctx.stroke();
 
-    // --- HEAD & FACE (Cute Asian woman) ---
-    // Warm fair-peach skin tone
-    ctx.fillStyle = '#fce0c5';
+    // Cute vertical scarf tassels/fringe hanging below both panels!
+    ctx.strokeStyle = '#e4d6c0';
+    ctx.lineWidth = 1.4;
+    for (let fx = -8.5; fx <= -1.5; fx += 2.3) {
+      ctx.beginPath();
+      ctx.moveTo(fx, scarfY + 25);
+      ctx.lineTo(fx, scarfY + 29.5);
+      ctx.stroke();
+    }
+    for (let fx = 2; fx <= 8.5; fx += 2.2) {
+      ctx.beginPath();
+      ctx.moveTo(fx, scarfY + 21);
+      ctx.lineTo(fx, scarfY + 25);
+      ctx.stroke();
+    }
+
+    // Big cozy wrapped neck loop of the scarf
+    ctx.fillStyle = '#fbf5ea';
+    ctx.strokeStyle = outline;
+    ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    ctx.roundRect(-14.5, scarfY - 4.5, 29, 10.5, 5.5);
+    ctx.fill();
+    ctx.stroke();
+
+    // Subtle diagonal fold crease on wrapped scarf
+    ctx.strokeStyle = '#ded1bc';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(-10, scarfY + 1);
+    ctx.quadraticCurveTo(0, scarfY + 3.5, 10, scarfY - 1);
+    ctx.stroke();
+
+    // --- HEAD & FACE ---
+    ctx.fillStyle = '#fad8bc';
     ctx.strokeStyle = outline;
     ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.arc(0, headY, 14.5, 0, Math.PI * 2);
+    ctx.arc(0, headY, 13.8, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
     // Rosy winter cheeks
     ctx.fillStyle = 'rgba(255, 138, 158, 0.42)';
     ctx.beginPath();
-    ctx.ellipse(-7.5, headY + 3.5, 3.3, 2, 0, 0, Math.PI * 2);
-    ctx.ellipse(7.5, headY + 3.5, 3.3, 2, 0, 0, Math.PI * 2);
+    ctx.ellipse(-7, headY + 3.2, 3.1, 1.9, 0, 0, Math.PI * 2);
+    ctx.ellipse(7, headY + 3.2, 3.1, 1.9, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // Expressive eyes
@@ -222,91 +262,86 @@ window.ArchCharacters = (function () {
     ctx.lineWidth = 1.8;
 
     if (mood === 'celebrate' || blink) {
-      // Happy curved arc eyes ^ ^
       ctx.beginPath();
-      ctx.arc(-5.2, headY + 0.5, 3, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.arc(-4.8, headY + 0.5, 2.8, Math.PI * 1.1, Math.PI * 1.9);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(5.2, headY + 0.5, 3, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.arc(4.8, headY + 0.5, 2.8, Math.PI * 1.1, Math.PI * 1.9);
       ctx.stroke();
     } else if (mood === 'wobble' || mood === 'fall') {
-      // Cute surprised eyes
       ctx.beginPath();
-      ctx.arc(-5.2, headY, 2.5, 0, Math.PI * 2);
-      ctx.arc(5.2, headY, 2.5, 0, Math.PI * 2);
+      ctx.arc(-4.8, headY, 2.3, 0, Math.PI * 2);
+      ctx.arc(4.8, headY, 2.3, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(-4.5, headY - 0.8, 0.9, 0, Math.PI * 2);
-      ctx.arc(5.9, headY - 0.8, 0.9, 0, Math.PI * 2);
+      ctx.arc(-4.2, headY - 0.7, 0.85, 0, Math.PI * 2);
+      ctx.arc(5.4, headY - 0.7, 0.85, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      // Warm sparkling dark eyes
       ctx.beginPath();
-      ctx.ellipse(-5.2, headY + 0.2, 2.1, 2.4, 0, 0, Math.PI * 2);
-      ctx.ellipse(5.2, headY + 0.2, 2.1, 2.4, 0, 0, Math.PI * 2);
+      ctx.ellipse(-4.8, headY + 0.2, 2.0, 2.2, 0, 0, Math.PI * 2);
+      ctx.ellipse(4.8, headY + 0.2, 2.0, 2.2, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(-4.5, headY - 0.7, 0.85, 0, Math.PI * 2);
-      ctx.arc(5.9, headY - 0.7, 0.85, 0, Math.PI * 2);
+      ctx.arc(-4.2, headY - 0.6, 0.8, 0, Math.PI * 2);
+      ctx.arc(5.4, headY - 0.6, 0.8, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Mouth
     ctx.strokeStyle = '#3a2228';
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.5;
     if (mood === 'celebrate') {
       ctx.fillStyle = '#e86f83';
       ctx.beginPath();
-      ctx.arc(0, headY + 4.5, 3.2, 0, Math.PI);
+      ctx.arc(0, headY + 4.2, 3.0, 0, Math.PI);
       ctx.fill();
       ctx.stroke();
     } else if (mood === 'wobble' || mood === 'fall') {
       ctx.beginPath();
-      ctx.ellipse(0, headY + 5.5, 2.2, 2.6, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, headY + 5, 2.0, 2.4, 0, 0, Math.PI * 2);
       ctx.stroke();
     } else {
       ctx.beginPath();
-      ctx.arc(0, headY + 3.8, 3, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.arc(0, headY + 3.5, 2.8, 0.15 * Math.PI, 0.85 * Math.PI);
       ctx.stroke();
     }
 
-    // --- FRONT HAIR (Shoulder-length black hair with cute parted bangs & shine!) ---
+    // --- FRONT HAIR (Soft center-parted black hair with wispy face-framing strands!) ---
     ctx.fillStyle = '#1b1a21';
     ctx.strokeStyle = outline;
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.5;
 
-    // Top crown & side-swept bangs
     ctx.beginPath();
-    ctx.arc(0, headY - 1.5, 15.2, Math.PI * 1.02, Math.PI * 1.98);
-    ctx.quadraticCurveTo(13, headY - 4, 8, headY - 5.5);
-    ctx.quadraticCurveTo(3, headY - 9, -1, headY - 4.5);
-    ctx.quadraticCurveTo(-8, headY - 7, -13, headY - 2);
+    ctx.arc(0, headY - 1.5, 14.5, Math.PI * 1.03, Math.PI * 1.97);
+    ctx.quadraticCurveTo(10, headY - 5, 1.5, headY - 9.5);
+    ctx.quadraticCurveTo(-1.5, headY - 9.5, -10, headY - 5);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    // Soft shoulder-length framing strands on left & right cheeks
+    // Soft face-framing strands curving into her scarf
     ctx.beginPath();
-    ctx.moveTo(-14.5, headY - 3);
-    ctx.quadraticCurveTo(-17, headY + 9, -14.5, headY + 19);
-    ctx.quadraticCurveTo(-11, headY + 14, -12, headY + 1);
+    ctx.moveTo(-13.8, headY - 4);
+    ctx.quadraticCurveTo(-15.5, headY + 5, -12, headY + 12);
+    ctx.quadraticCurveTo(-10, headY + 6, -10.8, headY - 2);
     ctx.closePath();
     ctx.fill();
 
     ctx.beginPath();
-    ctx.moveTo(14.5, headY - 3);
-    ctx.quadraticCurveTo(17, headY + 9, 14.5, headY + 19);
-    ctx.quadraticCurveTo(11, headY + 14, 12, headY + 1);
+    ctx.moveTo(13.8, headY - 4);
+    ctx.quadraticCurveTo(15.5, headY + 5, 12, headY + 12);
+    ctx.quadraticCurveTo(10, headY + 6, 10.8, headY - 2);
     ctx.closePath();
     ctx.fill();
 
-    // Subtle glossy hair highlight arc
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-    ctx.lineWidth = 2;
+    // Subtle hair shine
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.arc(0, headY - 2, 11, Math.PI * 1.18, Math.PI * 1.48);
+    ctx.arc(0, headY - 2, 10.5, Math.PI * 1.18, Math.PI * 1.46);
     ctx.stroke();
 
     // Tiny sweat drop if wobbling
