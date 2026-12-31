@@ -135,9 +135,9 @@ window.ArchBackgrounds = (function () {
   // =========================================================================
   // 1. SNOWING BROOKINGS QUAD (Mockup 1: storybook)
   // =========================================================================
-  function drawBrookingsHall(ctx, cx, groundY, w, time) {
+  function drawBrookingsHall(ctx, cx, groundY, w, h, time) {
     ctx.save();
-    const scale = Math.min(1.6, Math.max(0.7, w / 560));
+    const scale = Math.min((h * 0.75) / 212, Math.max(1.0, w / 230));
     ctx.translate(cx, groundY);
     ctx.scale(scale, scale);
 
@@ -324,9 +324,9 @@ window.ArchBackgrounds = (function () {
   // prominent pointed gables, stacked white-grid windows, wide entry arch,
   // and dark-green gooseneck lamps!
   // =========================================================================
-  function drawDanforthDorm(ctx, cx, groundY, w, time) {
+  function drawDanforthDorm(ctx, cx, groundY, w, h, time) {
     ctx.save();
-    const scale = Math.min(1.55, Math.max(0.7, w / 560));
+    const scale = Math.min((h * 0.75) / 198, Math.max(1.0, w / 240));
     ctx.translate(cx, groundY);
     ctx.scale(scale, scale);
 
@@ -526,9 +526,9 @@ window.ArchBackgrounds = (function () {
   // warm wood recessed "WEIL" portal, red-and-black Calder sculpture,
   // and circular curved glass pavilion on the left — in cute snowy pink!
   // =========================================================================
-  function drawSamFoxWeil(ctx, cx, groundY, w, time) {
+  function drawSamFoxWeil(ctx, cx, groundY, w, h, time) {
     ctx.save();
-    const scale = Math.min(1.55, Math.max(0.7, w / 560));
+    const scale = Math.min((h * 0.75) / 162, Math.max(1.0, w / 260));
     ctx.translate(cx, groundY);
     ctx.scale(scale, scale);
 
@@ -892,24 +892,22 @@ window.ArchBackgrounds = (function () {
       ctx.closePath();
       ctx.fill();
 
-      // Draw each unique WashU landmark!
+      // Draw each unique WashU landmark (~75% canvas height)!
       if (theme === 'blueprint') {
-        drawDanforthDorm(ctx, w / 2, groundY - 4, w, time);
-        // Signature green gooseneck lampposts on the Danforth Dorm walkway!
-        drawGreenGooseneckLamp(ctx, w * 0.16, groundY + 6, 0.95, 1);
-        drawGreenGooseneckLamp(ctx, w * 0.84, groundY + 6, 0.95, -1);
+        drawDanforthDorm(ctx, w / 2, groundY - 4, w, h, time);
+        drawGreenGooseneckLamp(ctx, w * 0.12, groundY + 6, 1.3, 1);
+        drawGreenGooseneckLamp(ctx, w * 0.88, groundY + 6, 1.3, -1);
       } else if (theme === 'kawaii') {
-        drawSamFoxWeil(ctx, w / 2, groundY - 4, w, time);
-        // Clean modern lamp posts flanking Weil Hall
-        drawCampusLamp(ctx, w * 0.83, groundY + 5, 0.9, 'rgba(255, 232, 160, 0.55)', '#5c3c4c');
+        drawSamFoxWeil(ctx, w / 2, groundY - 4, w, h, time);
+        drawCampusLamp(ctx, w * 0.88, groundY + 5, 1.25, 'rgba(255, 232, 160, 0.55)', '#5c3c4c');
       } else {
-        drawBrookingsHall(ctx, w / 2, groundY - 4, w, time);
-        drawPineTree(ctx, w * 0.1, groundY + 4, 1.02, '#3d6b5e', '#ffffff', '#263834');
-        drawPineTree(ctx, w * 0.19, groundY + 8, 0.8, '#3d6b5e', '#ffffff', '#263834');
-        drawPineTree(ctx, w * 0.82, groundY + 7, 0.84, '#3d6b5e', '#ffffff', '#263834');
-        drawPineTree(ctx, w * 0.91, groundY + 4, 1.04, '#3d6b5e', '#ffffff', '#263834');
-        drawCampusLamp(ctx, w * 0.27, groundY + 6, 0.88, 'rgba(255, 224, 145, 0.55)', '#373545');
-        drawCampusLamp(ctx, w * 0.73, groundY + 6, 0.88, 'rgba(255, 224, 145, 0.55)', '#373545');
+        drawBrookingsHall(ctx, w / 2, groundY - 4, w, h, time);
+        drawPineTree(ctx, w * 0.08, groundY + 4, 1.4, '#3d6b5e', '#ffffff', '#263834');
+        drawPineTree(ctx, w * 0.17, groundY + 8, 1.12, '#3d6b5e', '#ffffff', '#263834');
+        drawPineTree(ctx, w * 0.83, groundY + 7, 1.15, '#3d6b5e', '#ffffff', '#263834');
+        drawPineTree(ctx, w * 0.92, groundY + 4, 1.42, '#3d6b5e', '#ffffff', '#263834');
+        drawCampusLamp(ctx, w * 0.25, groundY + 6, 1.2, 'rgba(255, 224, 145, 0.55)', '#373545');
+        drawCampusLamp(ctx, w * 0.75, groundY + 6, 1.2, 'rgba(255, 224, 145, 0.55)', '#373545');
       }
 
       // Foreground snowy ground
