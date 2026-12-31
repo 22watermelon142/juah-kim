@@ -519,8 +519,29 @@ window.ArchCharacters = (function () {
     ctx.restore();
   }
 
+  function drawFluffyPuff(ctx, cx, cy, rx, ry, bumps, puffAmp) {
+    ctx.beginPath();
+    const steps = bumps * 2;
+    for (let i = 0; i <= steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      const rScale = i % 2 === 0 ? 1 + puffAmp : 1 - puffAmp * 0.55;
+      const px = cx + Math.cos(a) * rx * rScale;
+      const py = cy + Math.sin(a) * ry * rScale;
+      if (i === 0) {
+        ctx.moveTo(px, py);
+      } else {
+        const prevA = ((i - 0.5) / steps) * Math.PI * 2;
+        const ctrlScale = 1 + puffAmp * 1.15;
+        const cpx = cx + Math.cos(prevA) * rx * ctrlScale;
+        const cpy = cy + Math.sin(prevA) * ry * ctrlScale;
+        ctx.quadraticCurveTo(cpx, cpy, px, py);
+      }
+    }
+    ctx.closePath();
+  }
+
   function drawPomeranian(ctx, x, y, state) {
-    // Cute fluffy brownish/sable Pomeranian (warm caramel-brown coat, cream chest ruff, dark ear tips, wagging plume tail!)
+    // Extra-fluffy brownish/sable Pomeranian (poofy fur cloud body, big mane ruff, feathery plume tail!)
     const t = state.time || 0;
     const mood = state.mood || 'idle';
     const jump = state.jumpOffset || 0;
@@ -544,101 +565,111 @@ window.ArchCharacters = (function () {
     if (jump < 18) {
       ctx.fillStyle = 'rgba(40, 24, 16, 0.16)';
       ctx.beginPath();
-      ctx.ellipse(0, 0, 12 * (1 - jump / 30), 3, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, 13 * (1 - jump / 30), 3.2, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Fluffy wagging Pomeranian plume tail curled over back (left side)
+    // Extra-fluffy wagging Pomeranian plume tail curled over back
     const wag = Math.sin(t * 10) * 0.18;
     ctx.save();
-    ctx.translate(-10, -11 + bob);
-    ctx.rotate(-0.35 + wag);
-    ctx.fillStyle = '#a86b3e';
+    ctx.translate(-10.5, -12 + bob);
+    ctx.rotate(-0.32 + wag);
+    ctx.fillStyle = '#a36438';
     ctx.strokeStyle = outline;
     ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.ellipse(-2, -6, 5.5, 8.5, -0.3, 0, Math.PI * 2);
+    drawFluffyPuff(ctx, -2, -7, 6.8, 9.8, 9, 0.14);
     ctx.fill();
     ctx.stroke();
-    // Cream highlight tuft on tail
-    ctx.fillStyle = '#ebd0ad';
-    ctx.beginPath();
-    ctx.ellipse(-1, -7, 2.8, 4.5, -0.3, 0, Math.PI * 2);
+    // Cream-tan feathery fur tips on tail
+    ctx.fillStyle = '#f0d6b3';
+    drawFluffyPuff(ctx, -1, -8, 3.8, 5.8, 7, 0.12);
     ctx.fill();
     ctx.restore();
 
-    // Little fluffy brown paws
-    ctx.fillStyle = '#d9b084';
+    // Little furry paws peeking under the floof
+    ctx.fillStyle = '#dfb88d';
     ctx.strokeStyle = outline;
     ctx.lineWidth = 1.4;
     ctx.beginPath();
     ctx.roundRect(-8.5, -4.5, 4.5, 4.5, 2);
     ctx.roundRect(-1.5, -4.5, 4.5, 4.5, 2);
-    ctx.roundRect(5, -4.5, 4.5, 4.5, 2);
+    ctx.roundRect(5.2, -4.5, 4.5, 4.5, 2);
     ctx.fill();
     ctx.stroke();
 
-    // Fluffy rounded sable-brown Pomeranian body (cloud-like puffs!)
-    ctx.fillStyle = '#b97a49';
+    // Poofy furry cloud-shaped sable-brown body!
+    ctx.fillStyle = '#b97846';
     ctx.strokeStyle = outline;
     ctx.lineWidth = 1.7;
-    ctx.beginPath();
-    ctx.ellipse(0, -11 + bob, 12.5, 9.2, 0, 0, Math.PI * 2);
+    drawFluffyPuff(ctx, -0.5, -11.5 + bob, 13.5, 10.2, 12, 0.11);
     ctx.fill();
     ctx.stroke();
 
-    // Signature fluffy cream-tan chest ruff
-    ctx.fillStyle = '#f0d8b8';
+    // Subtle darker sable fur streaks on back
+    ctx.strokeStyle = 'rgba(110, 58, 28, 0.42)';
+    ctx.lineWidth = 1.3;
     ctx.beginPath();
-    ctx.ellipse(5.5, -9.5 + bob, 6.2, 5.5, 0.15, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.moveTo(-7, -15 + bob);
+    ctx.lineTo(-4, -12 + bob);
+    ctx.moveTo(-3, -17 + bob);
+    ctx.lineTo(0, -14 + bob);
+    ctx.moveTo(-6, -10 + bob);
+    ctx.lineTo(-2.5, -8.5 + bob);
+    ctx.stroke();
 
-    // Pointy fluffy sable ears (dark-brown tips!)
+    // Big poofy cream-tan Pomeranian chest ruff / mane!
+    ctx.fillStyle = '#f3ddc0';
+    ctx.strokeStyle = outline;
+    ctx.lineWidth = 1.4;
+    drawFluffyPuff(ctx, 5.5, -9.8 + bob, 7.6, 6.4, 9, 0.13);
+    ctx.fill();
+    ctx.stroke();
+
+    // Pointy fluffy sable ears with dark-brown ear-tip fur
     const earTwitch = Math.sin(t * 6.5 + 1) * 0.06;
     const drawPomEar = (ex, ey, rot) => {
       ctx.save();
       ctx.translate(ex, ey + bob);
       ctx.rotate(rot);
-      ctx.fillStyle = '#8b512d';
+      ctx.fillStyle = '#854c28';
       ctx.strokeStyle = outline;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(-4, 2);
-      ctx.quadraticCurveTo(0, -9, 4, 2);
+      ctx.moveTo(-4.4, 2.5);
+      ctx.quadraticCurveTo(-2.5, -4, 0, -9.5);
+      ctx.quadraticCurveTo(2.5, -4, 4.4, 2.5);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      // Inner soft ear
-      ctx.fillStyle = '#e8c4a2';
+      // Fluffy inner ear tuft
+      ctx.fillStyle = '#ebd0b0';
       ctx.beginPath();
-      ctx.moveTo(-2, 1);
-      ctx.quadraticCurveTo(0, -4.5, 2, 1);
+      ctx.moveTo(-2.2, 1.5);
+      ctx.quadraticCurveTo(0, -4.5, 2.2, 1.5);
       ctx.closePath();
       ctx.fill();
       ctx.restore();
     };
-    drawPomEar(0.5, -20.5, -0.22 + earTwitch);
-    drawPomEar(9.5, -20, 0.25 - earTwitch);
+    drawPomEar(0.2, -21.2, -0.24 + earTwitch);
+    drawPomEar(9.8, -20.8, 0.26 - earTwitch);
 
-    // Fluffy Pomeranian head (warm caramel-brown with scalloped fur cheeks)
-    ctx.fillStyle = '#c48450';
+    // Super-fluffy Pomeranian head with tufted cheeks & crown floof!
+    ctx.fillStyle = '#c88650';
     ctx.strokeStyle = outline;
     ctx.lineWidth = 1.7;
-    ctx.beginPath();
-    ctx.ellipse(5, -14 + bob, 9.2, 8.2, 0, 0, Math.PI * 2);
+    drawFluffyPuff(ctx, 5, -14.5 + bob, 10.2, 8.8, 11, 0.11);
     ctx.fill();
     ctx.stroke();
 
-    // Lighter cream/golden fur around snout & cheeks (just like the sable Pom photo!)
-    ctx.fillStyle = '#f2dec2';
-    ctx.beginPath();
-    ctx.ellipse(6.5, -11.5 + bob, 5.8, 4.2, 0, 0, Math.PI * 2);
+    // Fluffy lighter cream/golden muzzle & cheek puffs
+    ctx.fillStyle = '#f5e2c8';
+    drawFluffyPuff(ctx, 6.4, -11.8 + bob, 6.4, 4.6, 8, 0.1);
     ctx.fill();
 
-    // Soft sable forehead shading
-    ctx.fillStyle = 'rgba(115, 62, 30, 0.35)';
+    // Soft sable forehead fur tufts
+    ctx.fillStyle = 'rgba(115, 62, 30, 0.38)';
     ctx.beginPath();
-    ctx.ellipse(5, -18.5 + bob, 5.5, 2.6, 0, 0, Math.PI * 2);
+    ctx.ellipse(5, -19.2 + bob, 5.8, 2.6, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // Bright dark eyes
@@ -647,43 +678,43 @@ window.ArchCharacters = (function () {
     ctx.lineWidth = 1.5;
     if (mood === 'celebrate') {
       ctx.beginPath();
-      ctx.arc(3, -15 + bob, 1.8, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.arc(3, -15.2 + bob, 1.8, Math.PI * 1.1, Math.PI * 1.9);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(9.2, -15 + bob, 1.8, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.arc(9.2, -15.2 + bob, 1.8, Math.PI * 1.1, Math.PI * 1.9);
       ctx.stroke();
     } else {
       ctx.beginPath();
-      ctx.arc(3, -15.2 + bob, 1.7, 0, Math.PI * 2);
-      ctx.arc(9.4, -15.2 + bob, 1.7, 0, Math.PI * 2);
+      ctx.arc(3, -15.4 + bob, 1.7, 0, Math.PI * 2);
+      ctx.arc(9.4, -15.4 + bob, 1.7, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(3.5, -15.7 + bob, 0.65, 0, Math.PI * 2);
-      ctx.arc(9.9, -15.7 + bob, 0.65, 0, Math.PI * 2);
+      ctx.arc(3.5, -15.9 + bob, 0.65, 0, Math.PI * 2);
+      ctx.arc(9.9, -15.9 + bob, 0.65, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Tiny black button nose
     ctx.fillStyle = '#241815';
     ctx.beginPath();
-    ctx.ellipse(6.8, -12.6 + bob, 1.7, 1.2, 0, 0, Math.PI * 2);
+    ctx.ellipse(6.8, -12.8 + bob, 1.7, 1.2, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Cute happy Pom smile (+ tiny pink tongue when celebrating!)
+    // Cute happy Pom smile + tiny pink tongue
     ctx.strokeStyle = '#3d2418';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.arc(5.5, -11.2 + bob, 1.4, 0.1 * Math.PI, 0.9 * Math.PI);
+    ctx.arc(5.5, -11.4 + bob, 1.4, 0.1 * Math.PI, 0.9 * Math.PI);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(8.1, -11.2 + bob, 1.4, 0.1 * Math.PI, 0.9 * Math.PI);
+    ctx.arc(8.1, -11.4 + bob, 1.4, 0.1 * Math.PI, 0.9 * Math.PI);
     ctx.stroke();
 
     if (mood === 'celebrate' || mood === 'idle') {
       ctx.fillStyle = '#ff85a2';
       ctx.beginPath();
-      ctx.ellipse(6.8, -9.8 + bob, 1.4, 1.7, 0, 0, Math.PI * 2);
+      ctx.ellipse(6.8, -10 + bob, 1.4, 1.7, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
