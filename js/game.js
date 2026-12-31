@@ -1,60 +1,87 @@
-// Core interactive Architecture School Survival stacking engine
-// Supports 3 distinct scenes/mockups:
-// 1) 'storybook' — Snowing Brookings Quad
-// 2) 'blueprint' — Danforth Dorm (South 40)
-// 3) 'kawaii'    — Sam Fox School (Pink)
+// Juah Kim — 7-Level WashU Campus Walk Stacking Game
+// Sam Fox -> Hillman -> Brookings Quad -> Olin Library -> DUC -> BD -> Danforth House (End Goal!)
 
 (function () {
-  const MOCKUPS = {
-    storybook: {
-      id: 'storybook',
-      title: 'Brookings Quad',
-      swingSpeedBase: 1.55,
-      swingSpeedStep: 0.065,
+  const LEVELS = [
+    {
+      id: 'sam-fox',
+      num: 1,
+      name: 'Sam Fox',
+      uiTheme: 'kawaii',
+      target: 6,
+      swingSpeedBase: 1.5,
+      swingSpeedStep: 0.055,
       maxOverhangRatio: 0.62,
-      perfectTolerance: 10,
-      hasPlumbGuide: false,
-      comboMultiplier: false,
-      startPrompt: 'Click, tap, or press Space to drop architecture supplies onto the stack!',
-      collapseLines: [
-        'Studio crit survived… mostly!',
-        'The foamcore gave in to gravity!',
-        'Time for hot cocoa on the Quad!'
-      ]
+      perfectTolerance: 11
     },
-    blueprint: {
-      id: 'blueprint',
-      title: 'Danforth Dorm',
-      swingSpeedBase: 1.7,
-      swingSpeedStep: 0.07,
-      maxOverhangRatio: 0.58,
-      perfectTolerance: 9,
-      hasPlumbGuide: true,
-      comboMultiplier: false,
-      startPrompt: 'Line up each studio supply along the guide and build past the South 40 clocktower!',
-      collapseLines: [
-        'Cantilever exceeded structural limit!',
-        'Back to the cutting mat for Revision 2!',
-        'Late-night dorm desk collapse!'
-      ]
+    {
+      id: 'hillman',
+      num: 2,
+      name: 'Hillman',
+      uiTheme: 'storybook',
+      target: 6,
+      swingSpeedBase: 1.6,
+      swingSpeedStep: 0.06,
+      maxOverhangRatio: 0.61,
+      perfectTolerance: 11
     },
-    kawaii: {
-      id: 'kawaii',
-      title: 'Sam Fox',
-      swingSpeedBase: 1.65,
-      swingSpeedStep: 0.075,
+    {
+      id: 'brookings',
+      num: 3,
+      name: 'Brookings Quad',
+      uiTheme: 'storybook',
+      target: 7,
+      swingSpeedBase: 1.68,
+      swingSpeedStep: 0.06,
       maxOverhangRatio: 0.6,
-      perfectTolerance: 12,
-      hasPlumbGuide: false,
-      comboMultiplier: true,
-      startPrompt: 'Stack studio supplies outside Sam Fox and chain combos for extra points!',
-      collapseLines: [
-        'Whoopsie! Piggy tumble!',
-        'Too much caffeine, too little glue!',
-        'So cute though — try one more tower!'
-      ]
+      perfectTolerance: 10
+    },
+    {
+      id: 'olin',
+      num: 4,
+      name: 'Olin Library',
+      uiTheme: 'blueprint',
+      target: 7,
+      swingSpeedBase: 1.76,
+      swingSpeedStep: 0.065,
+      maxOverhangRatio: 0.59,
+      perfectTolerance: 10
+    },
+    {
+      id: 'duc',
+      num: 5,
+      name: 'DUC',
+      uiTheme: 'storybook',
+      target: 8,
+      swingSpeedBase: 1.84,
+      swingSpeedStep: 0.065,
+      maxOverhangRatio: 0.58,
+      perfectTolerance: 10
+    },
+    {
+      id: 'bd',
+      num: 6,
+      name: 'BD',
+      uiTheme: 'storybook',
+      target: 8,
+      swingSpeedBase: 1.92,
+      swingSpeedStep: 0.07,
+      maxOverhangRatio: 0.57,
+      perfectTolerance: 9
+    },
+    {
+      id: 'danforth',
+      num: 7,
+      name: 'Danforth House',
+      uiTheme: 'blueprint',
+      target: 9,
+      swingSpeedBase: 2.0,
+      swingSpeedStep: 0.07,
+      maxOverhangRatio: 0.56,
+      perfectTolerance: 9,
+      isGoal: true
     }
-  };
+  ];
 
   // DOM references
   const canvas = document.getElementById('gameCanvas');
@@ -64,6 +91,9 @@
   const scoreValEl = document.getElementById('scoreVal');
   const bestValEl = document.getElementById('bestVal');
   const heightValEl = document.getElementById('heightVal');
+  const progressTitleEl = document.getElementById('progressTitle');
+  const progressTextEl = document.getElementById('progressText');
+  const progressFillEl = document.getElementById('progressFill');
   const stabilityFillEl = document.getElementById('stabilityFill');
   const stabilityTextEl = document.getElementById('stabilityText');
   const nextNameEl = document.getElementById('nextName');
@@ -72,26 +102,39 @@
   const nextPreviewCtx = nextPreviewCanvas.getContext('2d');
 
   const overlayStart = document.getElementById('overlayStart');
+  const overlayClear = document.getElementById('overlayClear');
   const overlayOver = document.getElementById('overlayOver');
+
   const startTitleEl = document.getElementById('startTitle');
   const startDescEl = document.getElementById('startDesc');
   const startBtn = document.getElementById('startBtn');
-  const restartBtn = document.getElementById('restartBtn');
+
+  const clearTitleEl = document.getElementById('clearTitle');
+  const clearDescEl = document.getElementById('clearDesc');
+  const clearScoreEl = document.getElementById('clearScore');
+  const clearNextBtn = document.getElementById('clearNextBtn');
+  const clearBeginBtn = document.getElementById('clearBeginBtn');
+
   const overTitleEl = document.getElementById('overTitle');
   const overScoreEl = document.getElementById('overScore');
   const overBlocksEl = document.getElementById('overBlocks');
   const overBestEl = document.getElementById('overBest');
+  const restartBtn = document.getElementById('restartBtn');
+  const overBeginBtn = document.getElementById('overBeginBtn');
+
   const muteBtn = document.getElementById('muteBtn');
   const resetMiniBtn = document.getElementById('resetMiniBtn');
-  const mockupButtons = Array.from(document.querySelectorAll('.mockup-btn'));
+  const levelButtons = Array.from(document.querySelectorAll('.level-btn'));
 
   // Game state
-  let currentTheme = 'storybook';
-  let mode = 'start'; // 'start' | 'playing' | 'gameover'
+  let levelIndex = 0;
+  let clearedLevels = new Set();
+  let endlessMode = false;
+  let mode = 'start'; // 'start' | 'playing' | 'cleared' | 'gameover'
   let time = 0;
   let lastTs = 0;
 
-  let width = 480;
+  let width = 640;
   let height = 640;
 
   let stack = [];
@@ -101,7 +144,8 @@
   let particles = [];
   let popups = [];
 
-  let score = 0;
+  let totalScore = 0;
+  let levelStartScore = 0;
   let combo = 0;
   let blocksPlaced = 0;
   let stability = 100;
@@ -115,21 +159,21 @@
   let charJump = 0;
   let charJumpVel = 0;
 
-  function getBestKey(theme) {
-    return `washu_arch_stack_best_${theme}`;
+  function getLevel() {
+    return LEVELS[levelIndex];
   }
 
-  function loadBest(theme) {
+  function loadBest() {
     try {
-      return parseInt(localStorage.getItem(getBestKey(theme)) || '0', 10) || 0;
+      return parseInt(localStorage.getItem('juah_kim_washu_best') || '0', 10) || 0;
     } catch {
       return 0;
     }
   }
 
-  function saveBest(theme, val) {
+  function saveBest(val) {
     try {
-      localStorage.setItem(getBestKey(theme), String(val));
+      localStorage.setItem('juah_kim_washu_best', String(val));
     } catch {}
   }
 
@@ -137,7 +181,7 @@
     const rect = canvas.parentElement.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = Math.max(320, Math.floor(rect.width));
-    height = Math.max(460, Math.floor(rect.height));
+    height = Math.max(420, Math.floor(rect.height));
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -148,6 +192,7 @@
     const h = nextPreviewCanvas.height;
     nextPreviewCtx.clearRect(0, 0, w, h);
     if (!nextMat) return;
+    const lvl = getLevel();
     nextPreviewCtx.save();
     nextPreviewCtx.translate(w / 2, h / 2);
     const scale = Math.min((w - 16) / nextMat.width, (h - 10) / nextMat.height, 0.88);
@@ -157,21 +202,43 @@
       nextMat.id,
       nextMat.width,
       nextMat.height,
-      currentTheme,
+      lvl.uiTheme,
       { variant: nextMat.variant }
     );
     nextPreviewCtx.restore();
   }
 
-  function updateHUD() {
-    const cfg = MOCKUPS[currentTheme];
-    scoreValEl.textContent = String(score);
-    bestValEl.textContent = String(Math.max(loadBest(currentTheme), score));
+  function updateLevelPills() {
+    levelButtons.forEach((btn, idx) => {
+      const lvl = LEVELS[idx];
+      const isCurrent = idx === levelIndex;
+      const isDone = clearedLevels.has(lvl.id);
+      btn.classList.toggle('active', isCurrent);
+      btn.classList.toggle('cleared', isDone && !isCurrent);
+      btn.setAttribute('aria-pressed', String(isCurrent));
+      const check = isDone ? '✓ ' : `${lvl.num}. `;
+      btn.textContent = `${check}${lvl.name}`;
+    });
+  }
 
-    const feet = (blocksPlaced * 2.5).toFixed(1);
-    heightValEl.textContent = currentTheme === 'blueprint'
-      ? `+${Math.floor(blocksPlaced * 2.5)}'-${(blocksPlaced % 2) * 6}"`
-      : `${feet} ft`;
+  function updateHUD() {
+    const lvl = getLevel();
+    appEl.dataset.theme = lvl.uiTheme;
+    scoreValEl.textContent = String(totalScore);
+    bestValEl.textContent = String(Math.max(loadBest(), totalScore));
+    heightValEl.textContent = `${(blocksPlaced * 2.5).toFixed(1)} ft`;
+
+    // Building clearance progress
+    if (endlessMode) {
+      progressTitleEl.textContent = `Lv. ${lvl.num} · ${lvl.name} (Endless)`;
+      progressTextEl.textContent = `${blocksPlaced} stacked`;
+      progressFillEl.style.width = '100%';
+    } else {
+      progressTitleEl.textContent = `Lv. ${lvl.num} / ${LEVELS.length} · ${lvl.name}`;
+      progressTextEl.textContent = `${Math.min(blocksPlaced, lvl.target)} / ${lvl.target}`;
+      const pct = Math.min(100, Math.round((blocksPlaced / lvl.target) * 100));
+      progressFillEl.style.width = `${pct}%`;
+    }
 
     const stabClamped = Math.max(0, Math.min(100, Math.round(stability)));
     stabilityFillEl.style.width = `${stabClamped}%`;
@@ -185,8 +252,12 @@
       drawNextPreview();
     }
 
-    startTitleEl.textContent = cfg.title;
-    startDescEl.textContent = cfg.startPrompt;
+    startTitleEl.textContent = `Level ${lvl.num}: ${lvl.name}`;
+    startDescEl.textContent = lvl.isGoal
+      ? `Final stop! Stack ${lvl.target} studio supplies to reach Danforth House.`
+      : `Stack ${lvl.target} studio supplies to clear ${lvl.name} and move on to ${LEVELS[levelIndex + 1].name}.`;
+
+    updateLevelPills();
   }
 
   function getBaseY() {
@@ -198,7 +269,6 @@
     fallingDebris = [];
     particles = [];
     popups = [];
-    score = 0;
     combo = 0;
     blocksPlaced = 0;
     stability = 100;
@@ -230,13 +300,13 @@
   }
 
   function spawnActiveBlock() {
-    const cfg = MOCKUPS[currentTheme];
+    const lvl = getLevel();
     const mat = nextMat || window.ArchMaterials.getRandomMaterial(blocksPlaced + 1);
     nextMat = window.ArchMaterials.getRandomMaterial(blocksPlaced + 2);
 
     const topBlock = stack[stack.length - 1];
     const hoverHeight = topBlock.y - 142;
-    const speed = cfg.swingSpeedBase + Math.min(blocksPlaced, 18) * cfg.swingSpeedStep;
+    const speed = lvl.swingSpeedBase + Math.min(blocksPlaced, 18) * lvl.swingSpeedStep;
     const range = Math.min(width * 0.28, 210);
 
     active = {
@@ -245,7 +315,7 @@
       w: mat.width,
       h: mat.height,
       variant: mat.variant || 0,
-      state: 'glide', // 'glide' | 'drop'
+      state: 'glide',
       phase: Math.random() < 0.5 ? -Math.PI * 0.45 : Math.PI * 0.45,
       speed,
       range,
@@ -271,25 +341,19 @@
   }
 
   function spawnBurst(x, y, count) {
-    const palette =
-      currentTheme === 'kawaii'
-        ? ['#ff85a2', '#ffd166', '#4ecdc4', '#ffffff']
-        : currentTheme === 'blueprint'
-          ? ['#9be0ff', '#ffffff', '#38d9a9']
-          : ['#ffd97d', '#ffffff', '#4ecdc4', '#ff9eb5'];
-
+    const palette = ['#ff85a2', '#ffd166', '#4ecdc4', '#ffffff'];
     for (let i = 0; i < count; i++) {
       const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-      const spd = 45 + Math.random() * 90;
+      const spd = 45 + Math.random() * 95;
       particles.push({
         x,
         y,
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd - 35,
-        r: 2.4 + Math.random() * 3.2,
+        r: 2.5 + Math.random() * 3.4,
         color: palette[i % palette.length],
-        life: 0.7 + Math.random() * 0.4,
-        maxLife: 1.0
+        life: 0.75 + Math.random() * 0.45,
+        maxLife: 1.1
       });
     }
   }
@@ -301,12 +365,46 @@
     window.ArchAudio.playDrop();
   }
 
+  function triggerLevelClear() {
+    const lvl = getLevel();
+    mode = 'cleared';
+    active = null;
+    clearedLevels.add(lvl.id);
+    charMood = 'celebrate';
+    charMoodTimer = 3;
+
+    const top = stack[stack.length - 1];
+    spawnBurst(top.x, top.y - 40, 26);
+    window.ArchAudio.playPerfect(5);
+
+    const newBest = Math.max(loadBest(), totalScore);
+    saveBest(newBest);
+    updateHUD();
+
+    if (lvl.isGoal) {
+      clearTitleEl.textContent = 'Danforth House Reached!';
+      clearDescEl.textContent = 'You made it all the way across WashU from Sam Fox to Danforth House!';
+      clearNextBtn.textContent = 'Keep Stacking (Endless)';
+      clearBeginBtn.textContent = 'Play Again from Sam Fox';
+    } else {
+      const nextLvl = LEVELS[levelIndex + 1];
+      clearTitleEl.textContent = `${lvl.name} Cleared!`;
+      clearDescEl.textContent = `Next stop on campus: ${nextLvl.name} (Level ${nextLvl.num} of ${LEVELS.length}).`;
+      clearNextBtn.textContent = `Continue to ${nextLvl.name} →`;
+      clearBeginBtn.textContent = 'Restart from Sam Fox';
+    }
+    clearScoreEl.textContent = String(totalScore);
+
+    setTimeout(() => {
+      if (mode === 'cleared') overlayClear.classList.remove('hidden');
+    }, 520);
+  }
+
   function triggerCollapse(missedBlock) {
     mode = 'gameover';
     charMood = 'fall';
     window.ArchAudio.playCollapse();
 
-    const cfg = MOCKUPS[currentTheme];
     const dir = missedBlock && stack.length > 0
       ? (missedBlock.x >= stack[stack.length - 1].x ? 1 : -1)
       : (towerLean >= 0 ? 1 : -1);
@@ -335,27 +433,28 @@
     stack.length = collapseFrom;
     active = null;
 
-    const prevBest = loadBest(currentTheme);
-    const newBest = Math.max(prevBest, score);
-    saveBest(currentTheme, newBest);
+    const newBest = Math.max(loadBest(), totalScore);
+    saveBest(newBest);
     updateHUD();
 
+    const lvl = getLevel();
     setTimeout(() => {
       if (mode !== 'gameover') return;
       overTitleEl.textContent = 'Game Over';
-      overScoreEl.textContent = String(score);
+      overScoreEl.textContent = String(totalScore);
       overBlocksEl.textContent = String(blocksPlaced);
       overBestEl.textContent = String(newBest);
+      restartBtn.textContent = `Continue (${lvl.name})`;
       overlayOver.classList.remove('hidden');
     }, 680);
   }
 
   function handleLanding() {
-    const cfg = MOCKUPS[currentTheme];
+    const lvl = getLevel();
     const top = stack[stack.length - 1];
     const dx = active.x - top.x;
     const absDx = Math.abs(dx);
-    const maxAllowed = (top.w * 0.5 + active.w * 0.5) * cfg.maxOverhangRatio;
+    const maxAllowed = (top.w * 0.5 + active.w * 0.5) * lvl.maxOverhangRatio;
 
     if (absDx > maxAllowed) {
       triggerCollapse(active);
@@ -363,7 +462,7 @@
     }
 
     const overhangRatio = absDx / maxAllowed;
-    const isPerfect = absDx <= cfg.perfectTolerance;
+    const isPerfect = absDx <= lvl.perfectTolerance;
 
     let landedX = active.x;
     if (isPerfect) {
@@ -399,15 +498,10 @@
     stack.push(placed);
     blocksPlaced += 1;
 
-    let pts = 100;
-    if (isPerfect) {
-      pts += cfg.comboMultiplier ? 60 * combo : 50;
-    }
-    score += pts;
+    let pts = 100 + (isPerfect ? 50 + Math.min(combo, 5) * 20 : 0);
+    totalScore += pts;
 
     towerLeanVel += (dx / 120) * 0.32;
-
-    // Girl & Pig hop up onto the newly placed block
     charJump = 2;
     charJumpVel = 240;
 
@@ -418,9 +512,8 @@
 
     if (isPerfect) {
       window.ArchAudio.playPerfect(combo);
-      const label = cfg.comboMultiplier && combo > 1 ? `x${combo} +${pts}` : `+${pts}`;
-      addPopup(label, landedX, placedY - 22, '#ffe066');
-      spawnBurst(landedX, placedY, currentTheme === 'kawaii' ? 14 : 9);
+      addPopup(combo > 1 ? `x${combo} +${pts}` : `+${pts}`, landedX, placedY - 22, '#ffe066');
+      spawnBurst(landedX, placedY, 12);
       charMood = 'celebrate';
       charMoodTimer = 1.0;
     } else {
@@ -442,6 +535,12 @@
 
     const desiredScreenY = height * 0.62;
     targetCameraY = Math.max(0, desiredScreenY - placedY);
+
+    // Check building clearance!
+    if (!endlessMode && blocksPlaced >= lvl.target) {
+      triggerLevelClear();
+      return;
+    }
 
     spawnActiveBlock();
   }
@@ -528,9 +627,10 @@
 
   function render() {
     ctx.clearRect(0, 0, width, height);
+    const lvl = getLevel();
 
-    // 1. Distinct WashU Snowy Background
-    window.ArchBackgrounds.drawBackground(ctx, width, height, cameraY, currentTheme, time);
+    // 1. Level's WashU Campus Building Background
+    window.ArchBackgrounds.drawBackground(ctx, width, height, cameraY, lvl.id, time);
 
     // 2. World transform
     ctx.save();
@@ -540,22 +640,6 @@
     const pivotX = base ? base.x : width / 2;
     const pivotY = base ? base.y + base.h / 2 : getBaseY();
 
-    // Subtle vertical alignment guide for Danforth Blueprint mockup
-    if (MOCKUPS[currentTheme].hasPlumbGuide && stack.length > 0 && mode === 'playing') {
-      const top = stack[stack.length - 1];
-      ctx.save();
-      ctx.strokeStyle = 'rgba(130, 232, 255, 0.35)';
-      ctx.setLineDash([5, 5]);
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(top.x, top.y - 190);
-      ctx.lineTo(top.x, top.y - top.h / 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.restore();
-    }
-
-    // Stacked tower
     ctx.save();
     ctx.translate(pivotX, pivotY);
     ctx.rotate(towerLean);
@@ -568,11 +652,11 @@
       const sx = 1 + b.squash * 0.08;
       const sy = 1 - b.squash * 0.12;
       ctx.scale(sx, sy);
-      window.ArchMaterials.drawMaterial(ctx, b.id, b.w, b.h, currentTheme, { variant: b.variant });
+      window.ArchMaterials.drawMaterial(ctx, b.id, b.w, b.h, lvl.uiTheme, { variant: b.variant });
       ctx.restore();
     }
 
-    // Juah in the center with her brownish Pomeranian (left) and cute pet pig (right)!
+    // Juah in the center with her fluffy brownish Pomeranian (left) and cute pet pig (right)!
     if (stack.length > 0) {
       const top = stack[stack.length - 1];
       const surfaceY = top.y - top.h / 2 + 1;
@@ -584,7 +668,7 @@
         mood: charMood,
         time,
         jumpOffset: charJump * 0.95,
-        theme: currentTheme
+        theme: lvl.uiTheme
       });
 
       window.ArchCharacters.drawGirl(ctx, girlX, surfaceY, {
@@ -592,7 +676,7 @@
         time,
         tilt: towerLean,
         jumpOffset: charJump,
-        theme: currentTheme
+        theme: lvl.uiTheme
       });
 
       window.ArchCharacters.drawPig(ctx, pigX, surfaceY, {
@@ -600,17 +684,17 @@
         time,
         jumpOffset: charJump * 0.9,
         hasHardHat: blocksPlaced >= 5,
-        theme: currentTheme
+        theme: lvl.uiTheme
       });
     }
 
     ctx.restore();
 
-    // 3. Active architecture material gliding cleanly above (no tether/string!)
+    // 3. Active gliding material (no tether!)
     if (active && mode === 'playing') {
       ctx.save();
       ctx.translate(active.x, active.y);
-      window.ArchMaterials.drawMaterial(ctx, active.id, active.w, active.h, currentTheme, {
+      window.ArchMaterials.drawMaterial(ctx, active.id, active.w, active.h, lvl.uiTheme, {
         variant: active.variant
       });
       ctx.restore();
@@ -622,7 +706,7 @@
       ctx.save();
       ctx.translate(d.x, d.y);
       ctx.rotate(d.angle);
-      window.ArchMaterials.drawMaterial(ctx, d.id, d.w, d.h, currentTheme, { variant: d.variant });
+      window.ArchMaterials.drawMaterial(ctx, d.id, d.w, d.h, lvl.uiTheme, { variant: d.variant });
       ctx.restore();
     }
 
@@ -672,40 +756,79 @@
     }
   }
 
-  function startGame() {
-    blurFocused();
-    mode = 'playing';
+  function hideAllOverlays() {
     overlayStart.classList.add('hidden');
+    overlayClear.classList.add('hidden');
     overlayOver.classList.add('hidden');
+  }
+
+  function startCurrentLevel(keepScore) {
+    blurFocused();
+    if (!keepScore) {
+      totalScore = levelStartScore;
+    } else {
+      levelStartScore = totalScore;
+    }
+    endlessMode = false;
+    mode = 'playing';
+    hideAllOverlays();
     initTower();
   }
 
-  function setMockup(themeId) {
-    if (!MOCKUPS[themeId]) return;
+  function restartFromBeginning() {
     blurFocused();
-    currentTheme = themeId;
-    appEl.dataset.theme = themeId;
+    levelIndex = 0;
+    clearedLevels.clear();
+    totalScore = 0;
+    levelStartScore = 0;
+    endlessMode = false;
+    mode = 'playing';
+    hideAllOverlays();
+    initTower();
+  }
 
-    mockupButtons.forEach((btn) => {
-      const isSelected = btn.dataset.mockup === themeId;
-      btn.classList.toggle('active', isSelected);
-      btn.setAttribute('aria-pressed', String(isSelected));
-    });
+  function continueAfterClear() {
+    blurFocused();
+    const lvl = getLevel();
+    if (lvl.isGoal) {
+      // Keep stacking endlessly on Danforth House!
+      endlessMode = true;
+      mode = 'playing';
+      hideAllOverlays();
+      spawnActiveBlock();
+      updateHUD();
+    } else {
+      levelIndex += 1;
+      levelStartScore = totalScore;
+      endlessMode = false;
+      mode = 'playing';
+      hideAllOverlays();
+      initTower();
+    }
+  }
 
-    updateHUD();
-    drawNextPreview();
+  function jumpToLevel(idx) {
+    if (idx < 0 || idx >= LEVELS.length) return;
+    blurFocused();
+    levelIndex = idx;
+    endlessMode = false;
+    levelStartScore = totalScore;
+    hideAllOverlays();
+    mode = 'playing';
+    initTower();
   }
 
   // Event bindings
-  mockupButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setMockup(btn.dataset.mockup);
-    });
+  levelButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => jumpToLevel(idx));
   });
 
-  startBtn.addEventListener('click', startGame);
-  restartBtn.addEventListener('click', startGame);
-  resetMiniBtn.addEventListener('click', startGame);
+  startBtn.addEventListener('click', () => startCurrentLevel(true));
+  clearNextBtn.addEventListener('click', continueAfterClear);
+  clearBeginBtn.addEventListener('click', restartFromBeginning);
+  restartBtn.addEventListener('click', () => startCurrentLevel(false));
+  overBeginBtn.addEventListener('click', restartFromBeginning);
+  resetMiniBtn.addEventListener('click', restartFromBeginning);
 
   muteBtn.addEventListener('click', () => {
     blurFocused();
@@ -717,13 +840,12 @@
     e.preventDefault();
     blurFocused();
     if (mode === 'start') {
-      startGame();
+      startCurrentLevel(true);
     } else if (mode === 'playing') {
       dropActive();
     }
   });
 
-  // Always capture Space / ArrowDown cleanly on laptop keyboards!
   window.addEventListener('keydown', (e) => {
     const isSpace = e.code === 'Space' || e.key === ' ' || e.keyCode === 32;
     const isDown = e.code === 'ArrowDown' || e.key === 'ArrowDown';
@@ -733,11 +855,13 @@
       e.preventDefault();
       if (e.repeat) return;
       if (mode === 'start') {
-        startGame();
+        startCurrentLevel(true);
       } else if (mode === 'playing') {
         dropActive();
+      } else if (mode === 'cleared') {
+        continueAfterClear();
       } else if (mode === 'gameover') {
-        startGame();
+        startCurrentLevel(false);
       }
       return;
     }
@@ -745,7 +869,8 @@
     if (isEnter && mode !== 'playing') {
       if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
       e.preventDefault();
-      startGame();
+      if (mode === 'cleared') continueAfterClear();
+      else startCurrentLevel(mode === 'start');
     }
   });
 
@@ -767,9 +892,8 @@
     }
   });
 
-  // Boot
+  // Boot at Level 1 (Sam Fox)
   resizeCanvas();
-  setMockup('storybook');
   initTower();
   requestAnimationFrame(loop);
 })();

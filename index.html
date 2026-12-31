@@ -7,31 +7,29 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="app" data-theme="storybook">
-    <!-- Top Mockup Selector -->
+  <div id="app" data-theme="kawaii">
+    <!-- Top 7-Level WashU Campus Progress Bar -->
     <header class="selector-bar" role="banner">
       <div class="selector-brand">
-        <span class="brand-dot" aria-hidden="true">🏛️🐷</span>
+        <span class="brand-dot" aria-hidden="true">🏛️🐶🐷</span>
         <div>
           <div class="brand-title">Juah Kim</div>
-          <div class="brand-sub">WashU Studio Stack</div>
+          <div class="brand-sub">Sam Fox → Danforth House</div>
         </div>
       </div>
 
-      <nav class="mockup-pills" aria-label="Mockup style selector">
-        <button type="button" class="mockup-btn active" data-mockup="storybook" aria-pressed="true">
-          ❄️ 1. Brookings Quad
-        </button>
-        <button type="button" class="mockup-btn" data-mockup="blueprint" aria-pressed="false">
-          🏠 2. Danforth Dorm
-        </button>
-        <button type="button" class="mockup-btn" data-mockup="kawaii" aria-pressed="false">
-          🌸 3. Sam Fox
-        </button>
+      <nav class="level-pills" aria-label="WashU campus levels">
+        <button type="button" class="level-btn active" data-level="0" aria-pressed="true">1. Sam Fox</button>
+        <button type="button" class="level-btn" data-level="1" aria-pressed="false">2. Hillman</button>
+        <button type="button" class="level-btn" data-level="2" aria-pressed="false">3. Brookings Quad</button>
+        <button type="button" class="level-btn" data-level="3" aria-pressed="false">4. Olin Library</button>
+        <button type="button" class="level-btn" data-level="4" aria-pressed="false">5. DUC</button>
+        <button type="button" class="level-btn" data-level="5" aria-pressed="false">6. BD</button>
+        <button type="button" class="level-btn" data-level="6" aria-pressed="false">7. Danforth House</button>
       </nav>
     </header>
 
-    <!-- Main Interactive Stage -->
+    <!-- Main Full-Page Interactive Stage -->
     <main class="stage-layout">
       <section class="game-shell" aria-label="Architecture stacking game">
         <canvas id="gameCanvas"></canvas>
@@ -39,12 +37,29 @@
         <!-- Start Overlay -->
         <div class="overlay" id="overlayStart">
           <div class="modal-card">
-            <div class="modal-emoji">❄️🏛️🐷</div>
-            <h2 id="startTitle">Brookings Quad</h2>
+            <h2 id="startTitle">Level 1: Sam Fox</h2>
             <p id="startDesc">
-              Tap or press Space to stack architecture supplies under the snowy WashU towers!
+              Stack 6 studio supplies to clear Sam Fox and move on to Hillman.
             </p>
             <button type="button" class="primary-btn" id="startBtn">Start Stacking</button>
+          </div>
+        </div>
+
+        <!-- Level Cleared Overlay -->
+        <div class="overlay hidden" id="overlayClear">
+          <div class="modal-card">
+            <h2 id="clearTitle">Sam Fox Cleared!</h2>
+            <p id="clearDesc">Next stop on campus: Hillman.</p>
+            <div class="stats-row single-stat">
+              <div class="stat-chip">
+                <div class="stat-chip-label">Total Score</div>
+                <div class="stat-chip-val" id="clearScore">0</div>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="primary-btn" id="clearNextBtn">Continue →</button>
+              <button type="button" class="secondary-btn" id="clearBeginBtn">Restart from Sam Fox</button>
+            </div>
           </div>
         </div>
 
@@ -66,7 +81,10 @@
                 <div class="stat-chip-val" id="overBest">0</div>
               </div>
             </div>
-            <button type="button" class="primary-btn" id="restartBtn">Play Again</button>
+            <div class="modal-actions">
+              <button type="button" class="primary-btn" id="restartBtn">Continue</button>
+              <button type="button" class="secondary-btn" id="overBeginBtn">Back to Sam Fox (Lv. 1)</button>
+            </div>
           </div>
         </div>
       </section>
@@ -74,13 +92,23 @@
       <!-- Studio HUD & Info Panel -->
       <aside class="side-panel">
         <div class="hud-card">
+          <div class="stability-header">
+            <span id="progressTitle">Lv. 1 / 7 · Sam Fox</span>
+            <span id="progressText">0 / 6</span>
+          </div>
+          <div class="stability-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="hud-card">
           <div class="hud-grid">
             <div class="hud-metric">
               <div class="hud-label">Score</div>
               <div class="hud-value" id="scoreVal">0</div>
             </div>
             <div class="hud-metric">
-              <div class="hud-label">Elevation</div>
+              <div class="hud-label">Height</div>
               <div class="hud-value" id="heightVal">0.0 ft</div>
             </div>
             <div class="hud-metric">
@@ -115,10 +143,10 @@
 
         <div class="util-row">
           <button type="button" class="util-btn" id="muteBtn">🔊 Sound On</button>
-          <button type="button" class="util-btn" id="resetMiniBtn">↻ Restart</button>
+          <button type="button" class="util-btn" id="resetMiniBtn">↻ Lv. 1</button>
         </div>
         <div class="controls-hint">
-          Click / Tap or press <strong>Space</strong> to drop · Stack 5 for Piggy's hard hat!
+          Click / Tap or press <strong>Space</strong> to drop
         </div>
       </aside>
     </main>
