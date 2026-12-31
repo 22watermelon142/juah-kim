@@ -113,7 +113,11 @@
   const clearDescEl = document.getElementById('clearDesc');
   const clearScoreEl = document.getElementById('clearScore');
   const clearNextBtn = document.getElementById('clearNextBtn');
+  const cozyBedBtn = document.getElementById('cozyBedBtn');
   const clearBeginBtn = document.getElementById('clearBeginBtn');
+  const cozyBar = document.getElementById('cozyBar');
+  const cozyEndlessBtn = document.getElementById('cozyEndlessBtn');
+  const cozyRestartBtn = document.getElementById('cozyRestartBtn');
 
   const overTitleEl = document.getElementById('overTitle');
   const overScoreEl = document.getElementById('overScore');
@@ -130,7 +134,8 @@
   let levelIndex = 0;
   let clearedLevels = new Set();
   let endlessMode = false;
-  let mode = 'start'; // 'start' | 'playing' | 'cleared' | 'gameover'
+  let mode = 'start'; // 'start' | 'playing' | 'cleared' | 'cozy' | 'gameover'
+  let cozyElapsed = 0;
   let time = 0;
   let lastTs = 0;
 
@@ -384,13 +389,19 @@
     if (lvl.isGoal) {
       clearTitleEl.textContent = 'Danforth House Reached!';
       clearDescEl.textContent = 'You made it all the way across WashU from Sam Fox to Danforth House!';
+      cozyBedBtn.classList.remove('hidden');
       clearNextBtn.textContent = 'Keep Stacking (Endless)';
+      clearNextBtn.classList.remove('primary-btn');
+      clearNextBtn.classList.add('secondary-btn');
       clearBeginBtn.textContent = 'Play Again from Sam Fox';
     } else {
       const nextLvl = LEVELS[levelIndex + 1];
       clearTitleEl.textContent = `${lvl.name} Cleared!`;
       clearDescEl.textContent = `Next stop on campus: ${nextLvl.name} (Level ${nextLvl.num} of ${LEVELS.length}).`;
+      cozyBedBtn.classList.add('hidden');
       clearNextBtn.textContent = `Continue to ${nextLvl.name} →`;
+      clearNextBtn.classList.add('primary-btn');
+      clearNextBtn.classList.remove('secondary-btn');
       clearBeginBtn.textContent = 'Restart from Sam Fox';
     }
     clearScoreEl.textContent = String(totalScore);
@@ -547,6 +558,10 @@
 
   function update(dt) {
     time += dt;
+    if (mode === 'cozy') {
+      cozyElapsed += dt;
+      return;
+    }
 
     cameraY += (targetCameraY - cameraY) * Math.min(1, dt * 5.2);
 
@@ -627,6 +642,12 @@
 
   function render() {
     ctx.clearRect(0, 0, width, height);
+
+    if (mode === 'cozy') {
+      window.ArchCharacters.drawCozyBedScene(ctx, width, height, cozyElapsed, time);
+      return;
+    }
+
     const lvl = getLevel();
 
     // 1. Level's WashU Campus Building Background
@@ -760,6 +781,18 @@
     overlayStart.classList.add('hidden');
     overlayClear.classList.add('hidden');
     overlayOver.classList.add('hidden');
+    cozyBar.classList.add('hidden');
+  }
+
+  function startCozyBedEnding() {
+    blurFocused();
+    mode = 'cozy';
+    cozyElapsed = 0;
+    hideAllOverlays();
+    window.ArchAudio.playPerfect(4);
+    setTimeout(() => {
+      if (mode === 'cozy') cozyBar.classList.remove('hidden');
+    }, 1800);
   }
 
   function startCurrentLevel(keepScore) {
@@ -825,6 +858,9 @@
 
   startBtn.addEventListener('click', () => startCurrentLevel(true));
   clearNextBtn.addEventListener('click', continueAfterClear);
+  cozyBedBtn.addEventListener('click', startCozyBedEnding);
+  cozyEndlessBtn.addEventListener('click', continueAfterClear);
+  cozyRestartBtn.addEventListener('click', restartFromBeginning);
   clearBeginBtn.addEventListener('click', restartFromBeginning);
   restartBtn.addEventListener('click', () => startCurrentLevel(false));
   overBeginBtn.addEventListener('click', restartFromBeginning);

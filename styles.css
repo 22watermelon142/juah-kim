@@ -532,6 +532,59 @@ html, body {
   transform: translateY(-1px);
 }
 
+.hidden {
+  display: none !important;
+}
+
+.cozy-btn {
+  background: #ff7fa3;
+}
+
+.cozy-btn:hover {
+  background: #eb5d86;
+}
+
+.cozy-bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  background: rgba(255, 249, 244, 0.92);
+  border: 2px solid #f4b6c8;
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 10px 26px rgba(18, 12, 28, 0.35);
+  color: #4a3140;
+}
+
+.cozy-caption {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.cozy-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cozy-actions .primary-btn,
+.cozy-actions .secondary-btn {
+  width: auto;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #4a3140;
+}
+
+.cozy-actions .primary-btn {
+  color: #ffffff;
+}
+
 .controls-hint {
   font-size: 11.5px;
   color: var(--text-muted);

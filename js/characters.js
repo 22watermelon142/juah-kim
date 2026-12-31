@@ -721,9 +721,411 @@ window.ArchCharacters = (function () {
     ctx.restore();
   }
 
+  // Cozy Danforth House dorm bedroom animation:
+  // Juah, her fluffy brownish Pomeranian, and her pink pig jump into bed and get all cozied up!
+  function drawCozyBedScene(ctx, w, h, elapsed, time) {
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    // 1. Warm cozy dorm bedroom wall gradient
+    const wall = ctx.createLinearGradient(0, 0, 0, h);
+    wall.addColorStop(0, '#2a243d');
+    wall.addColorStop(0.55, '#3e3352');
+    wall.addColorStop(1, '#4c3a4f');
+    ctx.fillStyle = wall;
+    ctx.fillRect(0, 0, w, h);
+
+    // Warm wooden floor
+    const floorY = h * 0.78;
+    ctx.fillStyle = '#5c4138';
+    ctx.fillRect(0, floorY, w, h - floorY);
+    ctx.fillStyle = '#47312a';
+    ctx.fillRect(0, floorY, w, 5);
+
+    // Soft cream bedside rug
+    ctx.fillStyle = 'rgba(248, 236, 224, 0.85)';
+    ctx.beginPath();
+    ctx.ellipse(w * 0.5, floorY + 34, Math.min(220, w * 0.36), 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. Snowy Danforth dorm window in background!
+    const winW = Math.min(180, w * 0.34);
+    const winH = Math.min(140, h * 0.28);
+    const winX = w * 0.5 - winW / 2;
+    const winY = h * 0.12;
+
+    // Night winter sky outside window
+    const winSky = ctx.createLinearGradient(0, winY, 0, winY + winH);
+    winSky.addColorStop(0, '#0d2247');
+    winSky.addColorStop(1, '#26508a');
+    ctx.fillStyle = winSky;
+    ctx.beginPath();
+    ctx.roundRect(winX, winY, winW, winH, 8);
+    ctx.fill();
+
+    // Gentle snow falling outside the window (clipped!)
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(winX, winY, winW, winH, 8);
+    ctx.clip();
+    // Crescent moon outside
+    ctx.fillStyle = '#fff5cc';
+    ctx.beginPath();
+    ctx.arc(winX + winW * 0.76, winY + 28, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#132d59';
+    ctx.beginPath();
+    ctx.arc(winX + winW * 0.76 + 5, winY + 25, 10, 0, Math.PI * 2);
+    ctx.fill();
+    // Falling snow dots outside window
+    for (let i = 0; i < 24; i++) {
+      const fx = winX + (((i * 37 + time * 12) % winW));
+      const fy = winY + (((i * 29 + time * (18 + (i % 4) * 6)) % winH));
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.beginPath();
+      ctx.arc(fx, fy, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Snow sill at bottom of window
+    ctx.fillStyle = '#eef7ff';
+    ctx.fillRect(winX, winY + winH - 12, winW, 12);
+    ctx.restore();
+
+    // White wooden window frame & panes
+    ctx.strokeStyle = '#efe5d8';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.roundRect(winX, winY, winW, winH, 8);
+    ctx.stroke();
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(winX + winW / 2, winY);
+    ctx.lineTo(winX + winW / 2, winY + winH);
+    ctx.moveTo(winX, winY + winH / 2);
+    ctx.lineTo(winX + winW, winY + winH / 2);
+    ctx.stroke();
+
+    // Warm fairy lights draped across the bedroom wall!
+    ctx.strokeStyle = 'rgba(235, 215, 195, 0.5)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.12, winY + 8);
+    ctx.quadraticCurveTo(w * 0.5, winY + 46, w * 0.88, winY + 8);
+    ctx.stroke();
+    for (let i = 1; i <= 11; i++) {
+      const u = i / 12;
+      const lx = (1 - u) * (1 - u) * (w * 0.12) + 2 * (1 - u) * u * (w * 0.5) + u * u * (w * 0.88);
+      const ly = (1 - u) * (1 - u) * (winY + 8) + 2 * (1 - u) * u * (winY + 46) + u * u * (winY + 8);
+      const pulse = 0.72 + 0.28 * Math.sin(time * 3 + i * 0.8);
+      const lg = ctx.createRadialGradient(lx, ly + 3, 1, lx, ly + 3, 12);
+      lg.addColorStop(0, `rgba(255, 238, 168, ${pulse})`);
+      lg.addColorStop(1, 'rgba(255, 238, 168, 0)');
+      ctx.fillStyle = lg;
+      ctx.beginPath();
+      ctx.arc(lx, ly + 3, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff8d6';
+      ctx.beginPath();
+      ctx.arc(lx, ly + 3, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 3. Cozy Nightstand & Warm Glowing Lamp on right side of bed
+    const cx = w * 0.5;
+    const bedW = Math.min(310, w * 0.66);
+    const bedY = floorY - 14;
+    const nsX = cx + bedW * 0.5 + 34;
+
+    if (nsX + 26 < w - 10) {
+      ctx.fillStyle = '#8b5e46';
+      ctx.strokeStyle = '#33201b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(nsX - 24, floorY - 56, 48, 56, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ffd98a';
+      ctx.beginPath();
+      ctx.arc(nsX, floorY - 38, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Warm bedside lamp glow
+      const lampGlow = ctx.createRadialGradient(nsX, floorY - 82, 4, nsX, floorY - 82, 74);
+      lampGlow.addColorStop(0, 'rgba(255, 224, 148, 0.52)');
+      lampGlow.addColorStop(1, 'rgba(255, 224, 148, 0)');
+      ctx.fillStyle = lampGlow;
+      ctx.beginPath();
+      ctx.arc(nsX, floorY - 82, 74, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Lamp stem & shade
+      ctx.fillStyle = '#e8d8c5';
+      ctx.fillRect(nsX - 4, floorY - 72, 8, 16);
+      ctx.fillStyle = '#fff0cc';
+      ctx.beginPath();
+      ctx.moveTo(nsX - 18, floorY - 72);
+      ctx.lineTo(nsX - 11, floorY - 94);
+      ctx.lineTo(nsX + 11, floorY - 94);
+      ctx.lineTo(nsX + 18, floorY - 72);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // 4. Animation phases:
+    // Phase 1 (0..1.15s): Juah, Pomeranian & Pig jump in a happy arc into the bed!
+    // Phase 2 (1.15..2.2s): Mattress squishes + fluffy blanket pulls up snugly over them!
+    // Phase 3 (2.2s+): Cozy breathing, floating zzz & tiny hearts!
+    const jumpDur = 1.15;
+    const tuckDur = 1.05;
+    const jumpT = Math.min(1, elapsed / jumpDur);
+    const tuckT = Math.max(0, Math.min(1, (elapsed - jumpDur) / tuckDur));
+    const isSnuggled = elapsed >= jumpDur;
+
+    // Gentle mattress bounce right when they land!
+    const landBounce = isSnuggled
+      ? Math.exp(-(elapsed - jumpDur) * 5.5) * Math.sin((elapsed - jumpDur) * 18) * 9
+      : 0;
+
+    // 5. COZY DORM BED (Wooden headboard, fluffy mattress & pillows!)
+    ctx.save();
+    ctx.translate(cx, bedY + landBounce * 0.4);
+
+    // Wooden headboard
+    ctx.fillStyle = '#8b5e46';
+    ctx.strokeStyle = '#33201b';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.roundRect(-bedW / 2, -108, bedW, 92, [14, 14, 4, 4]);
+    ctx.fill();
+    ctx.stroke();
+
+    // Inner headboard panel detail
+    ctx.fillStyle = '#a17056';
+    ctx.beginPath();
+    ctx.roundRect(-bedW / 2 + 12, -96, bedW - 24, 52, 8);
+    ctx.fill();
+
+    // Fluffy white pillows!
+    ctx.fillStyle = '#fff9f2';
+    ctx.strokeStyle = '#5c4752';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(-bedW * 0.38, -76, bedW * 0.35, 34, 14);
+    ctx.roundRect(bedW * 0.03, -76, bedW * 0.35, 34, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    // Mattress base
+    ctx.fillStyle = '#f5eee6';
+    ctx.strokeStyle = '#33201b';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.roundRect(-bedW / 2 - 4, -44, bedW + 8, 44, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    // Bed frame bottom rail & legs
+    ctx.fillStyle = '#7a503a';
+    ctx.fillRect(-bedW / 2 - 6, -10, bedW + 12, 12);
+    ctx.strokeRect(-bedW / 2 - 6, -10, bedW + 12, 12);
+    ctx.fillRect(-bedW / 2 + 6, 2, 12, 14);
+    ctx.fillRect(bedW / 2 - 18, 2, 12, 14);
+
+    // 6. CHARACTERS: JUMPING IN -> SNUGGLED IN BED!
+    if (!isSnuggled) {
+      // Parabolic happy leap from the left side right into the center of the bed!
+      const ease = 1 - Math.pow(1 - jumpT, 2);
+      const arcH = Math.sin(jumpT * Math.PI) * 125;
+      const startX = -bedW * 0.68;
+      const endX = 0;
+      const gx = startX + (endX - startX) * ease;
+      const gy = -34 - arcH;
+
+      // Pomeranian leaping joyfully beside her!
+      drawPomeranian(ctx, gx - 42, gy + 12 - Math.sin(jumpT * Math.PI) * 18, {
+        mood: 'celebrate',
+        time,
+        jumpOffset: 0,
+        theme: 'kawaii'
+      });
+
+      // Juah jumping with arms raised!
+      ctx.save();
+      ctx.translate(gx, gy);
+      ctx.rotate((1 - jumpT) * -0.18 + Math.sin(jumpT * Math.PI) * 0.14);
+      drawGirl(ctx, 0, 0, {
+        mood: 'celebrate',
+        time,
+        tilt: 0,
+        jumpOffset: 0,
+        theme: 'kawaii'
+      });
+      ctx.restore();
+
+      // Cute piglet leaping right behind!
+      drawPig(ctx, gx + 42, gy + 14 - Math.sin(jumpT * Math.PI) * 14, {
+        mood: 'celebrate',
+        time,
+        jumpOffset: 0,
+        hasHardHat: false,
+        theme: 'kawaii'
+      });
+    } else {
+      // Snuggled happily on the fluffy pillows!
+      const breathe = Math.sin(time * 2.2) * 1.5;
+
+      // Juah's cozy head resting peacefully on the pillow
+      ctx.save();
+      ctx.translate(0, -56 + breathe * 0.4);
+      // Black hair spread softly on pillow + cute messy side bun
+      ctx.fillStyle = '#1b1a21';
+      ctx.strokeStyle = '#2f2228';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.ellipse(-16, -8, 5.5, 4.6, -0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 19, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Face
+      ctx.fillStyle = '#fad8bc';
+      ctx.beginPath();
+      ctx.arc(0, 0, 14.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Rosy cozy cheeks
+      ctx.fillStyle = 'rgba(255, 138, 158, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(-7.5, 3, 3.4, 2.1, 0, 0, Math.PI * 2);
+      ctx.ellipse(7.5, 3, 3.4, 2.1, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Peaceful closed happy eyes (^ ^)
+      ctx.strokeStyle = '#24181e';
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      ctx.arc(-5.2, 0.5, 3, Math.PI * 0.12, Math.PI * 0.88);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(5.2, 0.5, 3, Math.PI * 0.12, Math.PI * 0.88);
+      ctx.stroke();
+
+      // Content little smile
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, 4.5, 3, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      // Center-parted bangs
+      ctx.fillStyle = '#1b1a21';
+      ctx.beginPath();
+      ctx.arc(0, -1.5, 15, Math.PI * 1.03, Math.PI * 1.97);
+      ctx.quadraticCurveTo(10, -5, 1.5, -10);
+      ctx.quadraticCurveTo(-1.5, -10, -10, -5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Fluffy brownish Pomeranian curled up cozily on her left!
+      drawPomeranian(ctx, -58, -36 + breathe * 0.5, {
+        mood: 'celebrate',
+        time: time * 0.45,
+        jumpOffset: 0,
+        theme: 'kawaii'
+      });
+
+      // Cute pink piglet snuggled up on her right!
+      drawPig(ctx, 58, -36 + breathe * 0.5, {
+        mood: 'celebrate',
+        time: time * 0.45,
+        jumpOffset: 0,
+        hasHardHat: false,
+        theme: 'kawaii'
+      });
+    }
+
+    // 7. FLUFFY QUILTED COMFORTER / BLANKET (pulls up snugly over them!)
+    const blanketEase = 1 - Math.pow(1 - tuckT, 3);
+    const blanketTopY = -18 - blanketEase * 24 + (isSnuggled ? Math.sin(time * 2.2) * 1.8 : 0);
+
+    // Main pastel-pink & cream quilted duvet
+    const duvetGrad = ctx.createLinearGradient(0, blanketTopY, 0, 2);
+    duvetGrad.addColorStop(0, '#ffb8cf');
+    duvetGrad.addColorStop(1, '#f08fae');
+    ctx.fillStyle = duvetGrad;
+    ctx.strokeStyle = '#5c3648';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(-bedW / 2 - 8, -4);
+    ctx.lineTo(-bedW / 2 - 6, blanketTopY + 8);
+    ctx.quadraticCurveTo(0, blanketTopY - 8, bedW / 2 + 6, blanketTopY + 8);
+    ctx.lineTo(bedW / 2 + 8, -4);
+    ctx.quadraticCurveTo(0, 6, -bedW / 2 - 8, -4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Folded cream-white sherpa blanket cuff along top edge!
+    ctx.fillStyle = '#fff6ee';
+    ctx.beginPath();
+    ctx.moveTo(-bedW / 2 - 5, blanketTopY + 13);
+    ctx.lineTo(-bedW / 2 - 6, blanketTopY + 4);
+    ctx.quadraticCurveTo(0, blanketTopY - 11, bedW / 2 + 6, blanketTopY + 4);
+    ctx.lineTo(bedW / 2 + 5, blanketTopY + 13);
+    ctx.quadraticCurveTo(0, blanketTopY - 1, -bedW / 2 - 5, blanketTopY + 13);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Soft teal quilted stripe accent across blanket
+    ctx.strokeStyle = 'rgba(46, 196, 182, 0.45)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-bedW / 2 + 6, blanketTopY + 24);
+    ctx.quadraticCurveTo(0, blanketTopY + 14, bedW / 2 - 6, blanketTopY + 24);
+    ctx.stroke();
+
+    // 8. Floating peaceful "z z z" and tiny cozy hearts once tucked in!
+    if (tuckT > 0.65) {
+      const floatT = elapsed - jumpDur - tuckDur * 0.65;
+      ctx.font = '700 16px "Fredoka", "Nunito", sans-serif';
+      ctx.textAlign = 'center';
+      for (let i = 0; i < 3; i++) {
+        const phase = (floatT * 0.45 + i * 0.33) % 1;
+        const zx = 18 + i * 16 + Math.sin(phase * 5 + i) * 6;
+        const zy = -72 - phase * 62;
+        const alpha = Math.sin(phase * Math.PI) * 0.9;
+        ctx.fillStyle = `rgba(255, 244, 214, ${alpha})`;
+        ctx.fillText(i === 1 ? 'Z' : 'z', zx, zy);
+      }
+
+      // Tiny floating pink hearts
+      for (let i = 0; i < 2; i++) {
+        const phase = (floatT * 0.38 + i * 0.5 + 0.2) % 1;
+        const hx = -30 - i * 24 + Math.cos(phase * 4) * 6;
+        const hy = -68 - phase * 54;
+        const alpha = Math.sin(phase * Math.PI) * 0.85;
+        ctx.fillStyle = `rgba(255, 148, 180, ${alpha})`;
+        ctx.font = '14px sans-serif';
+        ctx.fillText('♥', hx, hy);
+      }
+    }
+
+    ctx.restore();
+    ctx.restore();
+  }
+
   return {
     drawGirl,
     drawPig,
-    drawPomeranian
+    drawPomeranian,
+    drawCozyBedScene
   };
 })();
