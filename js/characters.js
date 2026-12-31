@@ -806,6 +806,296 @@ window.ArchCharacters = (function () {
     ctx.lineTo(winX + winW, winY + winH / 2);
     ctx.stroke();
 
+    // =========================================================================
+    // STUDIO GHIBLI "WHISPER OF THE HEART" POSTERS & COZY DORM WALL DECOR!
+    // =========================================================================
+    const drawPosterFrame = (px, py, pw, ph, rot, drawArt) => {
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(rot);
+      // Soft wall shadow
+      ctx.fillStyle = 'rgba(18, 12, 26, 0.32)';
+      ctx.fillRect(-pw / 2 + 3, -ph / 2 + 4, pw, ph);
+      // Cream poster border
+      ctx.fillStyle = '#faf2e6';
+      ctx.strokeStyle = '#3c2a30';
+      ctx.lineWidth = 1.6;
+      ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
+      ctx.strokeRect(-pw / 2, -ph / 2, pw, ph);
+
+      // Inner artwork clipped cleanly
+      const pad = 4;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(-pw / 2 + pad, -ph / 2 + pad, pw - pad * 2, ph - pad * 2);
+      ctx.clip();
+      drawArt(-pw / 2 + pad, -ph / 2 + pad, pw - pad * 2, ph - pad * 2);
+      ctx.restore();
+
+      // Cute pastel washi tape strips at top corners!
+      ctx.fillStyle = 'rgba(255, 198, 214, 0.85)';
+      ctx.fillRect(-pw / 2 - 3, -ph / 2 - 2, 13, 5);
+      ctx.fillRect(pw / 2 - 10, -ph / 2 - 2, 13, 5);
+      ctx.restore();
+    };
+
+    const leftSpace = winX - 18;
+    const rightStart = winX + winW + 18;
+    const rightSpace = w - rightStart - 16;
+
+    if (leftSpace > 72) {
+      // POSTER 1 (Upper-Left): Iconic Baron Humbert von Gikkingen ("Whisper of the Heart")!
+      const p1W = Math.min(82, leftSpace * 0.56);
+      const p1H = p1W * 1.32;
+      const p1X = Math.max(p1W / 2 + 14, winX * 0.36);
+      const p1Y = h * 0.24;
+      drawPosterFrame(p1X, p1Y, p1W, p1H, -0.04, (ax, ay, aw, ah) => {
+        // Warm antique-shop golden sunset gradient
+        const g = ctx.createLinearGradient(0, ay, 0, ay + ah);
+        g.addColorStop(0, '#4f355c');
+        g.addColorStop(0.45, '#c97b5d');
+        g.addColorStop(1, '#f4d08c');
+        ctx.fillStyle = g;
+        ctx.fillRect(ax, ay, aw, ah);
+        // Archway glow behind Baron
+        ctx.fillStyle = 'rgba(255, 244, 200, 0.35)';
+        ctx.beginPath();
+        ctx.arc(ax + aw / 2, ay + ah * 0.48, aw * 0.36, 0, Math.PI * 2);
+        ctx.fill();
+        // Baron cat statuette in dapper cream suit & top hat!
+        const bx = ax + aw / 2;
+        const by = ay + ah * 0.62;
+        // Cream suit coat
+        ctx.fillStyle = '#faf3e3';
+        ctx.beginPath();
+        ctx.moveTo(bx - aw * 0.22, ay + ah);
+        ctx.lineTo(bx - aw * 0.14, by - 2);
+        ctx.lineTo(bx + aw * 0.14, by - 2);
+        ctx.lineTo(bx + aw * 0.22, ay + ah);
+        ctx.closePath();
+        ctx.fill();
+        // Red bow tie
+        ctx.fillStyle = '#c94a52';
+        ctx.beginPath();
+        ctx.arc(bx, by + 1, 3, 0, Math.PI * 2);
+        ctx.fill();
+        // Baron ginger-gold cat head & pointy ears
+        ctx.fillStyle = '#d9914e';
+        ctx.beginPath();
+        ctx.moveTo(bx - 10, by - 14);
+        ctx.lineTo(bx - 12, by - 24);
+        ctx.lineTo(bx - 3, by - 18);
+        ctx.lineTo(bx + 3, by - 18);
+        ctx.lineTo(bx + 12, by - 24);
+        ctx.lineTo(bx + 10, by - 14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(bx, by - 11, 10, 0, Math.PI * 2);
+        ctx.fill();
+        // Iconic glowing emerald-green eyes!
+        ctx.fillStyle = '#2ecc71';
+        ctx.beginPath();
+        ctx.arc(bx - 3.6, by - 11.5, 2, 0, Math.PI * 2);
+        ctx.arc(bx + 3.6, by - 11.5, 2, 0, Math.PI * 2);
+        ctx.fill();
+        // Dapper top hat
+        ctx.fillStyle = '#e8dcc8';
+        ctx.fillRect(bx - 12, by - 22, 24, 3);
+        ctx.fillRect(bx - 8, by - 33, 16, 11);
+        // Tiny title strip at bottom
+        ctx.fillStyle = 'rgba(42, 24, 36, 0.72)';
+        ctx.fillRect(ax, ay + ah - 13, aw, 13);
+        ctx.fillStyle = '#fff3d6';
+        ctx.font = 'bold 5.5px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('WHISPER OF', bx, ay + ah - 7);
+        ctx.fillText('THE HEART', bx, ay + ah - 2);
+      });
+
+      // POSTER 2 (Lower-Left): Moon the Chubby Cat on the Tama Hills Rooftop!
+      const p2W = Math.min(72, leftSpace * 0.48);
+      const p2H = p2W * 1.15;
+      const p2X = Math.min(winX - p2W / 2 - 14, p1X + p1W * 0.65);
+      const p2Y = h * 0.47;
+      if (leftSpace > 125) {
+        drawPosterFrame(p2X, p2Y, p2W, p2H, 0.05, (ax, ay, aw, ah) => {
+          // Dreamy blue Ghibli sky + fluffy cloud
+          const g = ctx.createLinearGradient(0, ay, 0, ay + ah);
+          g.addColorStop(0, '#5a9fd4');
+          g.addColorStop(0.65, '#b8e0f5');
+          g.addColorStop(1, '#f4d9c6');
+          ctx.fillStyle = g;
+          ctx.fillRect(ax, ay, aw, ah);
+          ctx.fillStyle = 'rgba(255,255,255,0.85)';
+          ctx.beginPath();
+          ctx.arc(ax + aw * 0.3, ay + ah * 0.25, 10, 0, Math.PI * 2);
+          ctx.arc(ax + aw * 0.46, ay + ah * 0.22, 8, 0, Math.PI * 2);
+          ctx.fill();
+          // Terracotta hillside roofs
+          ctx.fillStyle = '#c46c52';
+          ctx.fillRect(ax, ay + ah * 0.72, aw, ah * 0.28);
+          // Chubby cream-and-grey cat Moon sitting proudly!
+          const mx = ax + aw * 0.54;
+          const my = ay + ah * 0.66;
+          ctx.fillStyle = '#ede3d5';
+          ctx.beginPath();
+          ctx.ellipse(mx, my, 12, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(mx - 4, my - 10, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          // Grey tabby spots & ears
+          ctx.fillStyle = '#7b7882';
+          ctx.beginPath();
+          ctx.ellipse(mx + 4, my - 2, 6, 4.5, 0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(mx - 10, my - 15);
+          ctx.lineTo(mx - 9, my - 21);
+          ctx.lineTo(mx - 4, my - 16);
+          ctx.moveTo(mx - 2, my - 16);
+          ctx.lineTo(mx + 2, my - 21);
+          ctx.lineTo(mx + 3, my - 15);
+          ctx.fill();
+          // Sleepy Moon eyes
+          ctx.fillStyle = '#2d252b';
+          ctx.fillRect(mx - 7, my - 11, 2.5, 1.5);
+          ctx.fillRect(mx - 2, my - 11, 2.5, 1.5);
+        });
+      }
+
+      // Cozy Wooden Wall Shelf on Left with Mini Architecture Model & Books!
+      const shelfW = Math.min(110, leftSpace * 0.72);
+      const shelfX = Math.max(14, winX * 0.16);
+      const shelfY = h * 0.62;
+      ctx.fillStyle = '#8b5e46';
+      ctx.strokeStyle = '#33201b';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(shelfX, shelfY, shelfW, 8, 3);
+      ctx.fill();
+      ctx.stroke();
+      // Stacked books & mini potted plant + white model stairs on shelf
+      ctx.fillStyle = '#e07a5f';
+      ctx.fillRect(shelfX + 8, shelfY - 18, 7, 18);
+      ctx.fillStyle = '#3d9970';
+      ctx.fillRect(shelfX + 16, shelfY - 22, 7, 22);
+      ctx.fillStyle = '#f2cc8f';
+      ctx.fillRect(shelfX + 24, shelfY - 16, 7, 16);
+      // Mini white architecture model on shelf
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(shelfX + 42, shelfY - 12, 22, 12);
+      ctx.fillRect(shelfX + 47, shelfY - 19, 12, 7);
+      // Tiny potted succulent
+      ctx.fillStyle = '#d4826a';
+      ctx.fillRect(shelfX + shelfW - 22, shelfY - 11, 12, 11);
+      ctx.fillStyle = '#5fb896';
+      ctx.beginPath();
+      ctx.arc(shelfX + shelfW - 16, shelfY - 14, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (rightSpace > 72) {
+      // POSTER 3 (Upper-Right): Iconic Dawn Over Tokyo Hills & Seiji's Violin ("Whisper of the Heart")!
+      const p3W = Math.min(86, rightSpace * 0.56);
+      const p3H = p3W * 1.28;
+      const p3X = Math.min(w - p3W / 2 - 14, rightStart + rightSpace * 0.58);
+      const p3Y = h * 0.25;
+      drawPosterFrame(p3X, p3Y, p3W, p3H, 0.04, (ax, ay, aw, ah) => {
+        // Iconic pink-gold sunrise over misty blue hills!
+        const g = ctx.createLinearGradient(0, ay, 0, ay + ah);
+        g.addColorStop(0, '#5a6da8');
+        g.addColorStop(0.42, '#f2a2b0');
+        g.addColorStop(0.72, '#ffe1a8');
+        g.addColorStop(1, '#6882ad');
+        ctx.fillStyle = g;
+        ctx.fillRect(ax, ay, aw, ah);
+        // Rising golden sun
+        ctx.fillStyle = '#fff5cc';
+        ctx.beginPath();
+        ctx.arc(ax + aw * 0.5, ay + ah * 0.58, 12, 0, Math.PI * 2);
+        ctx.fill();
+        // Misty Tokyo hills silhouette
+        ctx.fillStyle = '#546994';
+        ctx.beginPath();
+        ctx.moveTo(ax, ay + ah);
+        ctx.lineTo(ax, ay + ah * 0.72);
+        ctx.quadraticCurveTo(ax + aw * 0.35, ay + ah * 0.58, ax + aw * 0.65, ay + ah * 0.7);
+        ctx.quadraticCurveTo(ax + aw * 0.85, ay + ah * 0.62, ax + aw, ay + ah * 0.72);
+        ctx.lineTo(ax + aw, ay + ah);
+        ctx.closePath();
+        ctx.fill();
+        // Warm wooden Seiji's Violin resting diagonally!
+        ctx.save();
+        ctx.translate(ax + aw * 0.52, ay + ah * 0.48);
+        ctx.rotate(-0.42);
+        ctx.fillStyle = '#a84f2b';
+        ctx.beginPath();
+        ctx.ellipse(0, 6, 9, 12, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, -5, 7, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Violin neck & strings
+        ctx.fillStyle = '#4a2518';
+        ctx.fillRect(-1.5, -24, 3, 24);
+        ctx.restore();
+        // Tiny golden music notes floating
+        ctx.fillStyle = '#fff8dc';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillText('♪', ax + aw * 0.22, ay + ah * 0.32);
+        ctx.fillText('♫', ax + aw * 0.74, ay + ah * 0.26);
+        // Japanese title band ("耳をすませば")
+        ctx.fillStyle = 'rgba(42, 24, 36, 0.72)';
+        ctx.fillRect(ax, ay + ah - 13, aw, 13);
+        ctx.fillStyle = '#fff3d6';
+        ctx.font = 'bold 6px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('耳をすませば', ax + aw / 2, ay + ah - 4);
+      });
+
+      // POSTER 4 (Mid-Right): Glowing Geode Crystal & Starlight Clock Poster!
+      if (rightSpace > 125) {
+        const p4W = Math.min(68, rightSpace * 0.44);
+        const p4H = p4W * 1.18;
+        const p4X = rightStart + p4W / 2 + 6;
+        const p4Y = h * 0.47;
+        drawPosterFrame(p4X, p4Y, p4W, p4H, -0.05, (ax, ay, aw, ah) => {
+          const g = ctx.createLinearGradient(0, ay, 0, ay + ah);
+          g.addColorStop(0, '#143340');
+          g.addColorStop(1, '#26696e');
+          ctx.fillStyle = g;
+          ctx.fillRect(ax, ay, aw, ah);
+          // Glowing emerald-teal geode crystal cluster!
+          const gx = ax + aw / 2;
+          const gy = ay + ah * 0.56;
+          const glow = ctx.createRadialGradient(gx, gy, 2, gx, gy, 22);
+          glow.addColorStop(0, 'rgba(130, 255, 228, 0.85)');
+          glow.addColorStop(1, 'rgba(130, 255, 228, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(gx, gy, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#5eead4';
+          ctx.beginPath();
+          ctx.moveTo(gx - 8, gy + 10);
+          ctx.lineTo(gx - 12, gy - 4);
+          ctx.lineTo(gx - 4, gy - 14);
+          ctx.lineTo(gx + 3, gy - 4);
+          ctx.lineTo(gx + 10, gy - 10);
+          ctx.lineTo(gx + 12, gy + 10);
+          ctx.closePath();
+          ctx.fill();
+          // Tiny golden stars
+          ctx.fillStyle = '#ffe999';
+          ctx.beginPath();
+          ctx.arc(ax + 12, ay + 14, 1.5, 0, Math.PI * 2);
+          ctx.arc(ax + aw - 12, ay + 18, 1.8, 0, Math.PI * 2);
+          ctx.arc(ax + aw * 0.5, ay + 10, 1.3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    }
+
     // Warm fairy lights draped across the bedroom wall!
     ctx.strokeStyle = 'rgba(235, 215, 195, 0.5)';
     ctx.lineWidth = 1.6;
