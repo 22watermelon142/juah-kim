@@ -1,7 +1,7 @@
 // Three distinct, cute snowy Washington University in St. Louis (WashU) backgrounds:
-// 1) 'storybook' — Snowing Brookings Quad (Iconic Brookings Hall twin towers & archway)
-// 2) 'blueprint' — Danforth Dorm / South 40 (Collegiate Gothic dorms, gables, dormers & clocktower)
-// 3) 'kawaii'    — Sam Fox School Pink Edition (Modern glass studio facade, sawtooth roofs & pink winter sky)
+// 1) 'storybook' — Snowing Brookings Quad (Brookings Hall twin towers & archway)
+// 2) 'blueprint' — Danforth Dorm (Terracotta brick & cream stone gables, wide entry, green gooseneck lamps)
+// 3) 'kawaii'    — Sam Fox (Weil Hall glass curtain wall, cantilever, wood WEIL portal, Calder sculpture & glass pavilion)
 
 window.ArchBackgrounds = (function () {
   const snowflakes = [];
@@ -87,6 +87,51 @@ window.ArchBackgrounds = (function () {
     ctx.restore();
   }
 
+  // Signature South 40 / Danforth Dorm dark-green gooseneck lamppost!
+  function drawGreenGooseneckLamp(ctx, x, y, scale, flip) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale * (flip || 1), scale);
+
+    // Warm pool of light
+    const grad = ctx.createRadialGradient(12, -44, 2, 12, -44, 24);
+    grad.addColorStop(0, 'rgba(255, 236, 165, 0.55)');
+    grad.addColorStop(1, 'rgba(255, 236, 165, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(12, -44, 24, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Dark-teal/green pole & curved gooseneck arm
+    ctx.strokeStyle = '#146b5c';
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -48);
+    ctx.quadraticCurveTo(0, -56, 12, -52);
+    ctx.stroke();
+
+    // Green dome shade + snow cap
+    ctx.fillStyle = '#187d6b';
+    ctx.beginPath();
+    ctx.arc(12, -48, 6.5, Math.PI, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(12, -51, 5.5, Math.PI, 0);
+    ctx.fill();
+
+    // Glowing bulb underneath
+    ctx.fillStyle = '#fff5c2';
+    ctx.beginPath();
+    ctx.arc(12, -47, 3, 0, Math.PI);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
   // =========================================================================
   // 1. SNOWING BROOKINGS QUAD (Mockup 1: storybook)
   // =========================================================================
@@ -109,7 +154,6 @@ window.ArchBackgrounds = (function () {
     ctx.strokeStyle = strokeColor;
     ctx.lineWidth = 2.2;
 
-    // Wings
     ctx.fillStyle = stoneMain;
     ctx.beginPath();
     ctx.roundRect(-215, -108, 430, 108, 4);
@@ -145,14 +189,12 @@ window.ArchBackgrounds = (function () {
     ctx.fillRect(-215, -112, 430, 6);
     ctx.fillRect(-215, -60, 430, 4);
 
-    // Center gatehouse
     ctx.fillStyle = stoneDark;
     ctx.beginPath();
     ctx.roundRect(-78, -142, 156, 142, 4);
     ctx.fill();
     ctx.stroke();
 
-    // Twin Brookings Towers
     const drawTower = (tx) => {
       ctx.fillStyle = stoneMain;
       ctx.beginPath();
@@ -197,7 +239,6 @@ window.ArchBackgrounds = (function () {
     drawTower(-66);
     drawTower(66);
 
-    // Center battlement crest
     ctx.fillStyle = limestone;
     ctx.fillRect(-42, -150, 84, 8);
     ctx.strokeRect(-42, -150, 84, 8);
@@ -206,7 +247,6 @@ window.ArchBackgrounds = (function () {
     ctx.roundRect(-42, -154, 84, 6, 3);
     ctx.fill();
 
-    // Gothic Archway
     ctx.fillStyle = '#2b2029';
     ctx.beginPath();
     ctx.moveTo(-26, 0);
@@ -228,7 +268,6 @@ window.ArchBackgrounds = (function () {
     ctx.fillStyle = archGlow;
     ctx.fillRect(-24, -56, 48, 56);
 
-    // Big gothic window
     ctx.fillStyle = winGlow;
     ctx.beginPath();
     ctx.moveTo(-20, -78);
@@ -247,7 +286,6 @@ window.ArchBackgrounds = (function () {
     ctx.lineTo(20, -96);
     ctx.stroke();
 
-    // Wing windows
     const wingXs = [-190, -158, -126, 126, 158, 190];
     wingXs.forEach((wx, idx) => {
       const warm = Math.sin(time * 1.4 + idx * 1.7) * 0.08 + 0.92;
@@ -265,7 +303,6 @@ window.ArchBackgrounds = (function () {
       ctx.restore();
     });
 
-    // Plaque
     ctx.fillStyle = limestone;
     ctx.beginPath();
     ctx.roundRect(-24, -71, 48, 10, 2);
@@ -282,392 +319,432 @@ window.ArchBackgrounds = (function () {
   }
 
   // =========================================================================
-  // 2. DANFORTH DORM / SOUTH 40 (Mockup 2: blueprint)
-  // Cozy Collegiate Gothic dormitories, snowy pitched gables, dormers, clocktower!
+  // 2. DANFORTH DORM (Based directly on Danforth House reference photo!)
+  // Warm salmon-terracotta brick, cream limestone horizontal bands,
+  // prominent pointed gables, stacked white-grid windows, wide entry arch,
+  // and dark-green gooseneck lamps!
   // =========================================================================
   function drawDanforthDorm(ctx, cx, groundY, w, time) {
     ctx.save();
-    const scale = Math.min(1.15, Math.max(0.68, w / 520));
+    const scale = Math.min(1.14, Math.max(0.68, w / 520));
     ctx.translate(cx, groundY);
     ctx.scale(scale, scale);
 
-    const brickWall = '#224f82';
-    const brickWing = '#1c4472';
-    const trim = '#b5e3ff';
-    const roofSlate = '#112f54';
-    const snow = '#eef9ff';
-    const stroke = '#8bd4ff';
-    const warmDormWin = '#ffe599';
-    const dimDormWin = '#7ac5f0';
+    const brick = '#d68b6b';
+    const brickDark = '#bd7254';
+    const cream = '#e9dec7';
+    const creamShade = '#d9ccb2';
+    const roofGrey = '#5b6673';
+    const snow = '#ffffff';
+    const stroke = '#3b2c2a';
+    const winLit = '#ffe9a6';
+    const winBlue = '#9bc0d9';
 
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
     ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1.7;
+    ctx.lineWidth = 2;
 
-    // South 40 Clocktower rising behind the right residential wing!
-    ctx.fillStyle = '#183b66';
+    // Pitched grey roof across the 4-story dorm wings + thick snow layer
+    ctx.fillStyle = roofGrey;
     ctx.beginPath();
-    ctx.roundRect(118, -225, 44, 225, 3);
-    ctx.fill();
-    ctx.stroke();
-
-    // Clocktower pointed spire roof + snow
-    ctx.fillStyle = roofSlate;
-    ctx.beginPath();
-    ctx.moveTo(114, -225);
-    ctx.lineTo(140, -264);
-    ctx.lineTo(166, -225);
+    ctx.moveTo(-228, -138);
+    ctx.lineTo(-208, -164);
+    ctx.lineTo(208, -164);
+    ctx.lineTo(228, -138);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
     ctx.fillStyle = snow;
     ctx.beginPath();
-    ctx.moveTo(122, -225);
-    ctx.lineTo(140, -262);
-    ctx.lineTo(158, -225);
-    ctx.quadraticCurveTo(140, -231, 122, -225);
+    ctx.moveTo(-220, -138);
+    ctx.lineTo(-204, -162);
+    ctx.lineTo(204, -162);
+    ctx.lineTo(220, -138);
+    ctx.quadraticCurveTo(130, -144, 60, -138);
+    ctx.quadraticCurveTo(-20, -144, -100, -138);
+    ctx.quadraticCurveTo(-165, -144, -220, -138);
     ctx.closePath();
     ctx.fill();
 
-    // Glowing Clock Face
-    ctx.fillStyle = '#fff9df';
+    // Small rooftop vent dormer (visible on left of center gable in photo!)
+    ctx.fillStyle = cream;
+    ctx.fillRect(-108, -166, 18, 22);
+    ctx.strokeRect(-108, -166, 18, 22);
+    ctx.fillStyle = roofGrey;
     ctx.beginPath();
-    ctx.arc(140, -196, 13, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1.8;
-    ctx.stroke();
-    // Clock hands (11:55 PM studio crunch!)
-    ctx.strokeStyle = '#112f54';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.moveTo(140, -196);
-    ctx.lineTo(140, -205);
-    ctx.moveTo(140, -196);
-    ctx.lineTo(146, -193);
-    ctx.stroke();
-
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1.7;
-
-    // Left & Right Danforth Residential Dorm Wings
-    ctx.fillStyle = brickWing;
-    ctx.beginPath();
-    ctx.roundRect(-220, -120, 440, 120, 4);
-    ctx.fill();
-    ctx.stroke();
-
-    // Steep pitched slate roof across the dorm complex
-    ctx.fillStyle = roofSlate;
-    ctx.beginPath();
-    ctx.moveTo(-228, -120);
-    ctx.lineTo(-195, -162);
-    ctx.lineTo(195, -162);
-    ctx.lineTo(228, -120);
+    ctx.moveTo(-112, -166);
+    ctx.lineTo(-99, -178);
+    ctx.lineTo(-86, -166);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    // Snow blanket across the dorm roof
-    ctx.fillStyle = snow;
+    // Main 4-story warm salmon-brick wings
+    ctx.fillStyle = brick;
     ctx.beginPath();
-    ctx.moveTo(-218, -120);
-    ctx.lineTo(-192, -160);
-    ctx.lineTo(192, -160);
-    ctx.lineTo(218, -120);
-    ctx.quadraticCurveTo(140, -128, 80, -120);
-    ctx.quadraticCurveTo(0, -128, -80, -120);
-    ctx.quadraticCurveTo(-150, -128, -218, -120);
-    ctx.closePath();
+    ctx.roundRect(-220, -138, 440, 138, 3);
     ctx.fill();
+    ctx.stroke();
 
-    // Cute Dormer Windows popping out of the snowy roof!
-    const dormerXs = [-165, -105, 105, 165];
-    dormerXs.forEach((dx) => {
-      ctx.fillStyle = brickWall;
-      ctx.fillRect(dx - 13, -148, 26, 26);
-      ctx.strokeRect(dx - 13, -148, 26, 26);
+    // Signature cream limestone horizontal spandrel bands across wings
+    ctx.fillStyle = cream;
+    ctx.fillRect(-220, -138, 440, 26); // top cream band
+    ctx.fillRect(-220, -104, 440, 7);
+    ctx.fillRect(-220, -70, 440, 7);
+    ctx.fillRect(-220, -36, 440, 6);
 
-      // Little pointed dormer roof + snow cap
-      ctx.fillStyle = roofSlate;
+    // Helper for multi-pane white-mullioned dorm windows!
+    const drawMultiPaneWindow = (wx, wy, ww, wh, lit) => {
+      ctx.fillStyle = lit ? winLit : winBlue;
+      ctx.fillRect(wx, wy, ww, wh);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(wx, wy, ww, wh);
+      // Grid mullions
+      ctx.lineWidth = 1.1;
       ctx.beginPath();
-      ctx.moveTo(dx - 17, -148);
-      ctx.lineTo(dx, -166);
-      ctx.lineTo(dx + 17, -148);
+      const cols = ww > 24 ? 3 : 2;
+      for (let c = 1; c < cols; c++) {
+        ctx.moveTo(wx + (ww / cols) * c, wy);
+        ctx.lineTo(wx + (ww / cols) * c, wy + wh);
+      }
+      ctx.moveTo(wx, wy + wh / 2);
+      ctx.lineTo(wx + ww, wy + wh / 2);
+      ctx.stroke();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.1;
+      ctx.strokeRect(wx, wy, ww, wh);
+    };
+
+    // Wing windows (3 upper floors + ground floor)
+    const wingCols = [-198, -124, 92, 146, 186];
+    const wingRows = [-132, -96, -62, -26];
+    wingCols.forEach((wx, ci) => {
+      wingRows.forEach((wy, ri) => {
+        const isLit = ((ci * 3 + ri) % 3) !== 1;
+        const ww = Math.abs(wx) > 170 ? 22 : 28;
+        drawMultiPaneWindow(wx, wy, ww, 20, isLit);
+      });
+    });
+
+    // Left secondary pointed brick gable (visible on left side of Danforth photo!)
+    const drawGableBay = (gx, gw, gh, isMain) => {
+      const half = gw / 2;
+      // Brick gable silhouette
+      ctx.fillStyle = isMain ? brick : brickDark;
+      ctx.beginPath();
+      ctx.moveTo(gx - half, 0);
+      ctx.lineTo(gx - half, -gh);
+      ctx.lineTo(gx, -gh - (isMain ? 44 : 34));
+      ctx.lineTo(gx + half, -gh);
+      ctx.lineTo(gx + half, 0);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = snow;
+      // Cream stone limestone trim along gable peak + snow cap!
+      ctx.strokeStyle = cream;
+      ctx.lineWidth = 4;
       ctx.beginPath();
-      ctx.moveTo(dx - 13, -148);
-      ctx.lineTo(dx, -164);
-      ctx.lineTo(dx + 13, -148);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(gx - half - 2, -gh);
+      ctx.lineTo(gx, -gh - (isMain ? 45 : 35));
+      ctx.lineTo(gx + half + 2, -gh);
+      ctx.stroke();
 
-      // Lit dormer window
-      ctx.fillStyle = warmDormWin;
-      ctx.fillRect(dx - 7, -142, 14, 15);
-      ctx.strokeRect(dx - 7, -142, 14, 15);
-    });
+      ctx.strokeStyle = snow;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(gx - half - 2, -gh - 2);
+      ctx.lineTo(gx, -gh - (isMain ? 48 : 38));
+      ctx.lineTo(gx + half + 2, -gh - 2);
+      ctx.stroke();
 
-    // Center Gabled Danforth Dorm Entryway!
-    ctx.fillStyle = brickWall;
-    ctx.beginPath();
-    ctx.moveTo(-66, 0);
-    ctx.lineTo(-66, -138);
-    ctx.lineTo(0, -190);
-    ctx.lineTo(66, -138);
-    ctx.lineTo(66, 0);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.8;
 
-    // Thick snowy gable trim
-    ctx.strokeStyle = snow;
-    ctx.lineWidth = 6;
-    ctx.beginPath();
-    ctx.moveTo(-70, -136);
-    ctx.lineTo(0, -192);
-    ctx.lineTo(70, -136);
-    ctx.stroke();
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1.7;
+      // Iconic stacked cream precast bay cladding on floors 2-4!
+      ctx.fillStyle = cream;
+      ctx.fillRect(gx - half + 6, -gh + 4, gw - 12, gh - 46);
+      ctx.strokeRect(gx - half + 6, -gh + 4, gw - 12, gh - 46);
 
-    // Limestone floor-divider bands
-    ctx.fillStyle = trim;
-    ctx.fillRect(-220, -82, 440, 4);
-    ctx.fillRect(-220, -42, 440, 4);
+      // Subtle stone cornice dividers
+      ctx.fillStyle = creamShade;
+      ctx.fillRect(gx - half + 6, -gh + 36, gw - 12, 5);
+      ctx.fillRect(gx - half + 6, -gh + 70, gw - 12, 5);
 
-    // Cozy residential dorm windows (3 floors, mix of warm late-night lights & blue curtains!)
-    const cols = [-192, -158, -124, -90, 90, 124, 158, 192];
-    const rows = [-110, -72, -32];
-    cols.forEach((wx, ci) => {
-      rows.forEach((wy, ri) => {
-        const isLit = (ci + ri) % 3 !== 1;
-        ctx.fillStyle = isLit ? warmDormWin : dimDormWin;
-        ctx.save();
-        ctx.globalAlpha = isLit ? (0.86 + Math.sin(time * 1.5 + ci + ri) * 0.08) : 0.45;
-        ctx.beginPath();
-        ctx.roundRect(wx - 8, wy, 16, 22, 3);
-        ctx.fill();
-        ctx.stroke();
-        // Window crossbars
-        ctx.strokeStyle = '#14355c';
-        ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        ctx.moveTo(wx, wy);
-        ctx.lineTo(wx, wy + 22);
-        ctx.moveTo(wx - 8, wy + 11);
-        ctx.lineTo(wx + 8, wy + 11);
-        ctx.stroke();
-        ctx.restore();
+      // 3 stacked wide multi-pane dorm window bays!
+      const bayRows = [-gh + 12, -gh + 46, -gh + 80];
+      bayRows.forEach((by, idx) => {
+        const lit = (idx + (isMain ? 0 : 1)) % 2 === 0;
+        const innerW = gw - 24;
+        drawMultiPaneWindow(gx - innerW / 2, by, innerW, 20, lit);
       });
-    });
 
-    // Center Gable Trio Dorm Window (2nd floor lounge!)
-    ctx.fillStyle = warmDormWin;
-    ctx.beginPath();
-    ctx.roundRect(-30, -122, 60, 32, [10, 10, 3, 3]);
-    ctx.fill();
-    ctx.stroke();
-    ctx.strokeStyle = '#14355c';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(-10, -122);
-    ctx.lineTo(-10, -90);
-    ctx.moveTo(10, -122);
-    ctx.lineTo(10, -90);
-    ctx.stroke();
+      // Wide rectangular/flat-arched brick breezeway entrance at ground level (Main Gable)
+      if (isMain) {
+        ctx.fillStyle = '#332524';
+        ctx.beginPath();
+        ctx.moveTo(gx - 30, 0);
+        ctx.lineTo(gx - 30, -32);
+        ctx.quadraticCurveTo(gx, -38, gx + 30, -32);
+        ctx.lineTo(gx + 30, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
 
-    // Cozy Arched Dorm Doorway
-    ctx.fillStyle = '#0c213d';
-    ctx.beginPath();
-    ctx.moveTo(-22, 0);
-    ctx.lineTo(-22, -38);
-    ctx.quadraticCurveTo(0, -56, 22, -38);
-    ctx.lineTo(22, 0);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = trim;
-    ctx.lineWidth = 3;
-    ctx.stroke();
+        // Warm entrance vestibule glow & glass doors inside
+        ctx.fillStyle = 'rgba(255, 224, 145, 0.32)';
+        ctx.fillRect(gx - 18, -26, 36, 26);
+        ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(gx - 12, -24, 11, 24);
+        ctx.strokeRect(gx + 1, -24, 11, 24);
+      }
+    };
 
-    // Small "SOUTH 40" carved lintel
-    ctx.fillStyle = trim;
-    ctx.beginPath();
-    ctx.roundRect(-32, -74, 64, 11, 2);
-    ctx.fill();
-    ctx.fillStyle = '#103159';
-    ctx.font = 'bold 7px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('SOUTH 40', 0, -66);
+    drawGableBay(-156, 62, 142, false);
+    drawGableBay(0, 116, 150, true);
+
+    // Cute green courtyard park bench in front (matching the photo!)
+    ctx.fillStyle = '#186b5b';
+    ctx.fillRect(-108, -11, 26, 5);
+    ctx.fillRect(-108, -5, 26, 3);
+    ctx.fillStyle = '#243038';
+    ctx.fillRect(-105, -5, 3, 5);
+    ctx.fillRect(-88, -5, 3, 5);
 
     ctx.restore();
   }
 
   // =========================================================================
-  // 3. SAM FOX SCHOOL — PINK EDITION (Mockup 3: kawaii)
-  // Modern pink-and-glass architecture studio pavilion (Weil / Kemper / Steinberg vibes!)
+  // 3. SAM FOX SCHOOL — WEIL HALL (Based directly on Weil Hall reference photo!)
+  // Sleek 3-story glass curtain-wall box, cantilevered right wing,
+  // warm wood recessed "WEIL" portal, red-and-black Calder sculpture,
+  // and circular curved glass pavilion on the left — in cute snowy pink!
   // =========================================================================
-  function drawSamFoxPink(ctx, cx, groundY, w, time) {
+  function drawSamFoxWeil(ctx, cx, groundY, w, time) {
     ctx.save();
-    const scale = Math.min(1.15, Math.max(0.68, w / 520));
+    const scale = Math.min(1.14, Math.max(0.68, w / 520));
     ctx.translate(cx, groundY);
     ctx.scale(scale, scale);
 
-    const wallBlush = '#ffd6e4';
-    const wallRose = '#f5a9c2';
-    const limestonePink = '#fff2f6';
-    const glassBg = '#ffeaf2';
-    const glassGlow = '#fff6cc';
-    const roofBerry = '#a86485';
+    const stroke = '#5e3d4f';
+    const frameSlate = '#80697a';
+    const roofPenthouse = '#bfa3b2';
+    const woodWarm = '#9c5228';
+    const woodDark = '#6e3718';
     const snow = '#ffffff';
-    const stroke = '#6e455b';
 
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
     ctx.strokeStyle = stroke;
-    ctx.lineWidth = 2.1;
+    ctx.lineWidth = 2;
 
-    // Back modern sawtooth studio skylights (signature architecture school roof!)
-    for (let i = -2; i <= 1; i++) {
-      const sx = i * 74 - 10;
-      ctx.fillStyle = roofBerry;
+    // Rooftop mechanical louvered penthouse on upper left (matching Weil Hall photo!)
+    ctx.fillStyle = roofPenthouse;
+    ctx.beginPath();
+    ctx.roundRect(-162, -162, 92, 18, 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(94, 61, 79, 0.35)';
+    ctx.lineWidth = 1;
+    for (let lx = -156; lx < -74; lx += 6) {
       ctx.beginPath();
-      ctx.moveTo(sx, -138);
-      ctx.lineTo(sx + 56, -172);
-      ctx.lineTo(sx + 74, -138);
+      ctx.moveTo(lx, -162);
+      ctx.lineTo(lx, -144);
+      ctx.stroke();
+    }
+
+    // Kemper / Steinberg sawtooth gallery roof peeking on far left (just like photo!)
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1.8;
+    ctx.fillStyle = '#f2c6d4';
+    ctx.fillRect(-230, -82, 54, 82);
+    ctx.strokeRect(-230, -82, 54, 82);
+    for (let k = 0; k < 3; k++) {
+      const kx = -226 + k * 18;
+      ctx.fillStyle = '#a8c6d8';
+      ctx.beginPath();
+      ctx.moveTo(kx, -82);
+      ctx.lineTo(kx + 12, -96);
+      ctx.lineTo(kx + 16, -82);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-
-      // Snow draped on angled skylight slope
-      ctx.fillStyle = snow;
-      ctx.beginPath();
-      ctx.moveTo(sx + 4, -138);
-      ctx.lineTo(sx + 56, -170);
-      ctx.lineTo(sx + 60, -162);
-      ctx.lineTo(sx + 16, -138);
-      ctx.closePath();
-      ctx.fill();
-
-      // Glowing studio skylight glass pane
-      ctx.fillStyle = glassGlow;
-      ctx.beginPath();
-      ctx.moveTo(sx + 56, -168);
-      ctx.lineTo(sx + 72, -138);
-      ctx.lineTo(sx + 56, -138);
-      ctx.closePath();
-      ctx.fill();
     }
 
-    // Main Contemporary Sam Fox Studio Pavilion (Cantilevered upper floor!)
-    ctx.fillStyle = wallBlush;
-    ctx.beginPath();
-    ctx.roundRect(-216, -138, 432, 76, 8);
-    ctx.fill();
-    ctx.stroke();
+    // Ground-floor recessed lobby on left/center (under the upper glass box)
+    ctx.fillStyle = '#ffe9b8';
+    ctx.fillRect(-176, -42, 240, 42);
+    ctx.strokeRect(-176, -42, 240, 42);
 
-    // Thick creamy snow cap along modern flat cantilever roof
-    ctx.fillStyle = snow;
-    ctx.beginPath();
-    ctx.roundRect(-220, -144, 440, 12, 6);
-    ctx.fill();
-    ctx.stroke();
+    // Tall signature warm-wood recessed "WEIL" entrance portal!
+    ctx.fillStyle = woodWarm;
+    ctx.fillRect(64, -74, 48, 74);
+    ctx.strokeRect(64, -74, 48, 74);
+    ctx.fillStyle = woodDark;
+    ctx.fillRect(72, -38, 32, 38); // entry doors
+    ctx.fillStyle = '#fff3d6';
+    ctx.font = 'bold 8px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('WEIL', 88, -50);
 
-    // Ground-floor recessed glass atrium & pink colonnade pillars
-    ctx.fillStyle = wallRose;
-    ctx.beginPath();
-    ctx.roundRect(-194, -62, 388, 62, 4);
-    ctx.fill();
-    ctx.stroke();
+    // Cantilever overhang shadow on the right of WEIL entrance!
+    ctx.fillStyle = 'rgba(72, 46, 62, 0.35)';
+    ctx.fillRect(112, -62, 90, 10);
 
-    // Panoramic Upper-Floor Architecture Studio Curtain Wall Windows!
-    const studioGlow = ctx.createLinearGradient(0, -128, 0, -72);
-    studioGlow.addColorStop(0, '#fff7d6');
-    studioGlow.addColorStop(1, glassBg);
-    ctx.fillStyle = studioGlow;
-    ctx.beginPath();
-    ctx.roundRect(-198, -126, 396, 54, 5);
-    ctx.fill();
-    ctx.stroke();
+    // Main 3-Story All-Glass Curtain-Wall Volume (spanning left + cantilevered right!)
+    // Warm golden glowing studio interior gradient!
+    const glassGrad = ctx.createLinearGradient(0, -144, 0, -40);
+    glassGrad.addColorStop(0, '#c8dceb');    // frosted translucent top band
+    glassGrad.addColorStop(0.32, '#e2e6ec');
+    glassGrad.addColorStop(0.36, '#ffe596'); // glowing 2nd & 3rd floor studios!
+    glassGrad.addColorStop(1, '#ffd478');
 
-    // Cute tiny architectural studio silhouettes glowing inside the glass!
-    ctx.fillStyle = 'rgba(210, 125, 160, 0.35)';
-    // Pin-up boards & drafting lamps inside
-    ctx.fillRect(-175, -104, 34, 30);
-    ctx.fillRect(-115, -96, 26, 22);
-    ctx.fillRect(88, -102, 32, 28);
-    ctx.fillRect(142, -94, 28, 20);
-    // Tiny model pyramid & arch silhouettes
+    ctx.fillStyle = glassGrad;
     ctx.beginPath();
-    ctx.moveTo(-45, -72);
-    ctx.lineTo(-28, -98);
-    ctx.lineTo(-11, -72);
+    // Main left-to-center glass body + cantilevered right wing (floating at y = -62!)
+    ctx.moveTo(-176, -42);
+    ctx.lineTo(-176, -144);
+    ctx.lineTo(202, -144);
+    ctx.lineTo(202, -62);
+    ctx.lineTo(112, -62);
+    ctx.lineTo(112, -74);
+    ctx.lineTo(64, -74);
+    ctx.lineTo(64, -42);
     ctx.closePath();
     ctx.fill();
-    ctx.beginPath();
-    ctx.arc(32, -72, 16, Math.PI, 0);
-    ctx.fill();
 
-    // Crisp white/pink architectural curtain-wall mullions
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1.6;
-    for (let mx = -158; mx <= 158; mx += 40) {
+    // Glowing studio ceiling strip lights inside the glass (iconic Weil Hall look!)
+    ctx.strokeStyle = 'rgba(255, 252, 232, 0.85)';
+    ctx.lineWidth = 2;
+    for (let sx = -160; sx <= 186; sx += 26) {
       ctx.beginPath();
-      ctx.moveTo(mx, -126);
-      ctx.lineTo(mx, -72);
+      ctx.moveTo(sx, -104);
+      ctx.lineTo(sx + 10, -104);
+      ctx.stroke();
+      if (sx < 56) {
+        ctx.beginPath();
+        ctx.moveTo(sx, -72);
+        ctx.lineTo(sx + 10, -72);
+        ctx.stroke();
+      }
+    }
+
+    // Crisp glass curtain-wall vertical & horizontal mullions
+    ctx.strokeStyle = frameSlate;
+    ctx.lineWidth = 1.25;
+    for (let mx = -176; mx <= 202; mx += 18) {
+      const bottomY = mx > 112 ? -62 : (mx >= 64 ? -74 : -42);
+      ctx.beginPath();
+      ctx.moveTo(mx, -144);
+      ctx.lineTo(mx, bottomY);
       ctx.stroke();
     }
+    // Horizontal floor slab lines
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.moveTo(-198, -99);
-    ctx.lineTo(198, -99);
+    ctx.moveTo(-176, -108);
+    ctx.lineTo(202, -108);
+    ctx.moveTo(-176, -74);
+    ctx.lineTo(202, -74);
     ctx.stroke();
 
-    // Ground-floor glass gallery windows + cute modern columns
-    ctx.fillStyle = '#fff3f8';
-    ctx.fillRect(-174, -56, 348, 56);
-    ctx.strokeRect(-174, -56, 348, 56);
-
-    // Warm gallery interior glow
-    const galGlow = ctx.createRadialGradient(0, -26, 6, 0, -26, 130);
-    galGlow.addColorStop(0, 'rgba(255, 224, 150, 0.55)');
-    galGlow.addColorStop(1, 'rgba(255, 210, 230, 0.1)');
-    ctx.fillStyle = galGlow;
-    ctx.fillRect(-172, -54, 344, 52);
-
-    // Modern pink limestone colonnade columns
-    const colXs = [-180, -110, -45, 45, 110, 180];
-    colXs.forEach((px) => {
-      ctx.fillStyle = limestonePink;
-      ctx.beginPath();
-      ctx.roundRect(px - 6, -62, 12, 62, 2);
-      ctx.fill();
-      ctx.stroke();
-    });
-
-    // Cute sculptural pink Sam Fox entrance canopy & sign!
-    ctx.fillStyle = '#ff8fb1';
+    // Outer crisp building border
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2.1;
     ctx.beginPath();
-    ctx.roundRect(-52, -70, 104, 16, 6);
+    ctx.moveTo(-176, -42);
+    ctx.lineTo(-176, -144);
+    ctx.lineTo(202, -144);
+    ctx.lineTo(202, -62);
+    ctx.lineTo(112, -62);
+    ctx.lineTo(112, -74);
+    ctx.lineTo(64, -74);
+    ctx.lineTo(64, -42);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Cute thick snow blanket along the flat Weil Hall roof!
+    ctx.fillStyle = snow;
+    ctx.beginPath();
+    ctx.roundRect(-180, -150, 386, 9, 4.5);
     ctx.fill();
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1.6;
     ctx.stroke();
 
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 8.5px "Nunito", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('SAM FOX SCHOOL', 0, -59.2);
+    // Iconic RED-AND-BLACK Calder Sculpture in front of WEIL entrance!
+    ctx.save();
+    ctx.translate(78, 0);
+    // Red pyramid base
+    ctx.fillStyle = '#e52b2b';
+    ctx.beginPath();
+    ctx.moveTo(-18, 0);
+    ctx.lineTo(-3, -24);
+    ctx.lineTo(14, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#3b1822';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    // Black sculptural Calder mobile fins!
+    ctx.fillStyle = '#1d1b22';
+    ctx.beginPath();
+    ctx.ellipse(-10, -28, 3.5, 9, -0.35, 0, Math.PI * 2);
+    ctx.ellipse(5, -31, 4, 10, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#1d1b22';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-3, -23);
+    ctx.lineTo(-10, -28);
+    ctx.moveTo(-3, -23);
+    ctx.lineTo(5, -31);
+    ctx.stroke();
+    ctx.restore();
 
-    // Subtle sparkle on glass
+    // Iconic Circular Curved Glass Pavilion (Dan Graham pavilion!) on the front-left lawn!
+    ctx.save();
+    ctx.translate(-145, 2);
+    // Back translucent curved glass wall
+    ctx.fillStyle = 'rgba(180, 232, 238, 0.42)';
+    ctx.beginPath();
+    ctx.roundRect(-58, -44, 116, 44, [24, 24, 12, 12]);
+    ctx.fill();
+    // Curved glass rim & vertical glass seams
+    ctx.strokeStyle = '#5c7e8c';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(0, -42, 58, 8, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 58, 8, 0, 0, Math.PI);
+    ctx.stroke();
+    for (let gx = -46; gx <= 46; gx += 23) {
+      ctx.beginPath();
+      ctx.moveTo(gx, -42);
+      ctx.lineTo(gx, 0);
+      ctx.stroke();
+    }
+    // Delicate snow rim on top of curved glass pavilion
+    ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(0, -44, 56, 6, 0, Math.PI * 1.05, Math.PI * 1.95);
+    ctx.stroke();
+    ctx.restore();
+
+    // Subtle sparkle on Weil Hall glass
     const sparkleAlpha = 0.5 + 0.4 * Math.sin(time * 2.5);
     ctx.fillStyle = `rgba(255, 255, 255, ${sparkleAlpha})`;
     ctx.beginPath();
-    ctx.arc(-140, -114, 3, 0, Math.PI * 2);
-    ctx.arc(124, -112, 2.5, 0, Math.PI * 2);
+    ctx.arc(-110, -124, 3, 0, Math.PI * 2);
+    ctx.arc(146, -120, 2.5, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -680,12 +757,12 @@ window.ArchBackgrounds = (function () {
     // 1. DISTINCT SKY GRADIENT PER SCENE
     const sky = ctx.createLinearGradient(0, 0, 0, h);
     if (theme === 'blueprint') {
-      // Danforth Dorm crisp starry midnight-blue winter sky
-      sky.addColorStop(0, '#0a2244');
-      sky.addColorStop(0.55, '#143c72');
-      sky.addColorStop(1, '#265fa3');
+      // Danforth Dorm crisp snowy winter sky (deep cobalt to bright winter blue)
+      sky.addColorStop(0, '#0d2b57');
+      sky.addColorStop(0.55, '#1e508f');
+      sky.addColorStop(1, '#4c86c4');
     } else if (theme === 'kawaii') {
-      // Sam Fox Pink dreamy pastel winter sky
+      // Sam Fox dreamy pastel pink snowy sky
       sky.addColorStop(0, '#ffb8d1');
       sky.addColorStop(0.48, '#ffdbe8');
       sky.addColorStop(1, '#fff3f7');
@@ -701,8 +778,8 @@ window.ArchBackgrounds = (function () {
 
     // 2. THEME-SPECIFIC SKY DETAILS
     if (theme === 'blueprint') {
-      // Subtle drafting grid + crisp winter stars over Danforth Dorm
-      ctx.strokeStyle = 'rgba(145, 212, 255, 0.1)';
+      // Subtle drafting grid + crisp winter clouds/stars over Danforth Dorm
+      ctx.strokeStyle = 'rgba(180, 226, 255, 0.08)';
       ctx.lineWidth = 1;
       const grid = 28;
       const offY = (cameraY * 0.35) % grid;
@@ -718,17 +795,17 @@ window.ArchBackgrounds = (function () {
         ctx.lineTo(w, gy);
         ctx.stroke();
       }
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 14; i++) {
         const sx = ((i * 79 + 22) % (w - 24)) + 12;
-        const sy = ((i * 47 + 16) % 190) + 14;
-        const a = 0.35 + 0.55 * Math.abs(Math.sin(time * 1.6 + i));
-        ctx.fillStyle = `rgba(215, 242, 255, ${a})`;
+        const sy = ((i * 47 + 16) % 180) + 14;
+        const a = 0.35 + 0.5 * Math.abs(Math.sin(time * 1.6 + i));
+        ctx.fillStyle = `rgba(225, 245, 255, ${a})`;
         ctx.beginPath();
         ctx.arc(sx, sy, 1.4, 0, Math.PI * 2);
         ctx.fill();
       }
     } else if (theme === 'kawaii') {
-      // Fluffy clouds & twinkling pastel stars over Pink Sam Fox
+      // Fluffy clouds & twinkling pastel stars over Sam Fox
       const drawCloud = (cx, cy, s) => {
         ctx.save();
         ctx.translate(cx, cy);
@@ -804,7 +881,7 @@ window.ArchBackgrounds = (function () {
     // 3. DISTANT SNOWY HILLS & DISTINCT WASHU CAMPUS BUILDING
     if (groundY < h + 240) {
       ctx.fillStyle =
-        theme === 'blueprint' ? 'rgba(26, 78, 138, 0.72)' :
+        theme === 'blueprint' ? '#c8dff2' :
         theme === 'kawaii' ? '#ffeef5' : '#d6dce8';
       ctx.beginPath();
       ctx.moveTo(0, groundY + 12);
@@ -815,35 +892,29 @@ window.ArchBackgrounds = (function () {
       ctx.closePath();
       ctx.fill();
 
-      // Draw the unique WashU landmark for each mockup!
+      // Draw each unique WashU landmark!
       if (theme === 'blueprint') {
         drawDanforthDorm(ctx, w / 2, groundY - 4, w, time);
+        // Signature green gooseneck lampposts on the Danforth Dorm walkway!
+        drawGreenGooseneckLamp(ctx, w * 0.16, groundY + 6, 0.95, 1);
+        drawGreenGooseneckLamp(ctx, w * 0.84, groundY + 6, 0.95, -1);
       } else if (theme === 'kawaii') {
-        drawSamFoxPink(ctx, w / 2, groundY - 4, w, time);
+        drawSamFoxWeil(ctx, w / 2, groundY - 4, w, time);
+        // Clean modern lamp posts flanking Weil Hall
+        drawCampusLamp(ctx, w * 0.83, groundY + 5, 0.9, 'rgba(255, 232, 160, 0.55)', '#5c3c4c');
       } else {
         drawBrookingsHall(ctx, w / 2, groundY - 4, w, time);
+        drawPineTree(ctx, w * 0.1, groundY + 4, 1.02, '#3d6b5e', '#ffffff', '#263834');
+        drawPineTree(ctx, w * 0.19, groundY + 8, 0.8, '#3d6b5e', '#ffffff', '#263834');
+        drawPineTree(ctx, w * 0.82, groundY + 7, 0.84, '#3d6b5e', '#ffffff', '#263834');
+        drawPineTree(ctx, w * 0.91, groundY + 4, 1.04, '#3d6b5e', '#ffffff', '#263834');
+        drawCampusLamp(ctx, w * 0.27, groundY + 6, 0.88, 'rgba(255, 224, 145, 0.55)', '#373545');
+        drawCampusLamp(ctx, w * 0.73, groundY + 6, 0.88, 'rgba(255, 224, 145, 0.55)', '#373545');
       }
-
-      // Flanking snowy pine trees & campus lamps
-      const pineFill =
-        theme === 'blueprint' ? '#1c5c8f' :
-        theme === 'kawaii' ? '#8fd3c7' : '#3d6b5e';
-      const pineSnow = theme === 'blueprint' ? '#d9f3ff' : '#ffffff';
-      const pineOut = theme === 'blueprint' ? '#8fd3ff' : (theme === 'kawaii' ? '#6e455b' : '#263834');
-
-      drawPineTree(ctx, w * 0.1, groundY + 4, 1.02, pineFill, pineSnow, pineOut);
-      drawPineTree(ctx, w * 0.19, groundY + 8, 0.8, pineFill, pineSnow, pineOut);
-      drawPineTree(ctx, w * 0.82, groundY + 7, 0.84, pineFill, pineSnow, pineOut);
-      drawPineTree(ctx, w * 0.91, groundY + 4, 1.04, pineFill, pineSnow, pineOut);
-
-      const lampGlow = theme === 'blueprint' ? 'rgba(255, 232, 155, 0.45)' : 'rgba(255, 224, 145, 0.55)';
-      const lampPole = theme === 'blueprint' ? '#85ceff' : (theme === 'kawaii' ? '#7a5167' : '#373545');
-      drawCampusLamp(ctx, w * 0.27, groundY + 6, 0.88, lampGlow, lampPole);
-      drawCampusLamp(ctx, w * 0.73, groundY + 6, 0.88, lampGlow, lampPole);
 
       // Foreground snowy ground
       ctx.fillStyle =
-        theme === 'blueprint' ? '#164b84' :
+        theme === 'blueprint' ? '#eef6fc' :
         theme === 'kawaii' ? '#ffffff' : '#f4f7fc';
       ctx.beginPath();
       ctx.moveTo(0, groundY + 2);
@@ -852,15 +923,6 @@ window.ArchBackgrounds = (function () {
       ctx.lineTo(0, h + 140);
       ctx.closePath();
       ctx.fill();
-
-      if (theme === 'blueprint') {
-        ctx.strokeStyle = '#9be0ff';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(0, groundY + 2);
-        ctx.quadraticCurveTo(w * 0.5, groundY - 10, w, groundY + 2);
-        ctx.stroke();
-      }
     }
 
     // 4. GENTLE FALLING SNOWFLAKES
@@ -870,10 +932,7 @@ window.ArchBackgrounds = (function () {
       const fy = ((f.y + time * f.speed) % 1.06) * h - 10;
       const fx = ((f.x + Math.sin(time * f.drift + f.phase) * 0.025 + 1) % 1) * w;
 
-      ctx.fillStyle = theme === 'blueprint'
-        ? `rgba(218, 246, 255, ${f.alpha})`
-        : `rgba(255, 255, 255, ${f.alpha})`;
-
+      ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
       ctx.beginPath();
       ctx.arc(fx, fy, f.r, 0, Math.PI * 2);
       ctx.fill();

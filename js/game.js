@@ -40,14 +40,14 @@
     },
     kawaii: {
       id: 'kawaii',
-      title: 'Sam Fox Pink',
+      title: 'Sam Fox',
       swingSpeedBase: 1.65,
       swingSpeedStep: 0.075,
       maxOverhangRatio: 0.6,
       perfectTolerance: 12,
       hasPlumbGuide: false,
       comboMultiplier: true,
-      startPrompt: 'Stack studio supplies outside pink Sam Fox and chain combos for extra points!',
+      startPrompt: 'Stack studio supplies outside Sam Fox and chain combos for extra points!',
       collapseLines: [
         'Whoopsie! Piggy tumble!',
         'Too much caffeine, too little glue!',
