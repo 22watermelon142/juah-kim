@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WashU Architecture Stack — Gift Mockups</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" data-theme="storybook">
+    <!-- Top Mockup Selector -->
+    <header class="selector-bar" role="banner">
+      <div class="selector-brand">
+        <span class="brand-dot" aria-hidden="true">🏛️🐷</span>
+        <div>
+          <div class="brand-title">Architecture School Survival</div>
+          <div class="brand-sub">Snowy WashU Gift · Pick your favorite mockup</div>
+        </div>
+      </div>
+
+      <nav class="mockup-pills" aria-label="Mockup style selector">
+        <button type="button" class="mockup-btn active" data-mockup="storybook" aria-pressed="true">
+          ❄️ 1. Storybook Snowglobe
+        </button>
+        <button type="button" class="mockup-btn" data-mockup="blueprint" aria-pressed="false">
+          📐 2. Blueprint Studio
+        </button>
+        <button type="button" class="mockup-btn" data-mockup="kawaii" aria-pressed="false">
+          🐷 3. Kawaii Piggy Pop
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage-layout">
+      <section class="game-shell" aria-label="Architecture stacking game">
+        <canvas id="gameCanvas"></canvas>
+        <div class="landmark-pill" id="landmarkBadge">WashU Snowy Quad</div>
+
+        <!-- Start Overlay -->
+        <div class="overlay" id="overlayStart">
+          <div class="modal-card">
+            <div class="modal-emoji">❄️🏛️🐷</div>
+            <h2 id="startTitle">Snowy Brookings</h2>
+            <p id="startDesc">
+              Tap or press Space to stack architecture supplies under the snowy WashU towers!
+            </p>
+            <button type="button" class="primary-btn" id="startBtn">Start Stacking</button>
+          </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div class="overlay hidden" id="overlayOver">
+          <div class="modal-card">
+            <div class="modal-emoji">📐🐷❄️</div>
+            <h2 id="overTitle">Timber!!</h2>
+            <p id="overQuote">Studio crit survived… mostly!</p>
+            <div class="stats-row">
+              <div class="stat-chip">
+                <div class="stat-chip-label">Score</div>
+                <div class="stat-chip-val" id="overScore">0</div>
+              </div>
+              <div class="stat-chip">
+                <div class="stat-chip-label">Supplies</div>
+                <div class="stat-chip-val" id="overBlocks">0</div>
+              </div>
+              <div class="stat-chip">
+                <div class="stat-chip-label">Best</div>
+                <div class="stat-chip-val" id="overBest">0</div>
+              </div>
+            </div>
+            <button type="button" class="primary-btn" id="restartBtn">Build Again</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Studio HUD & Info Panel -->
+      <aside class="side-panel">
+        <div class="hud-card">
+          <div class="hud-grid">
+            <div class="hud-metric">
+              <div class="hud-label">Score</div>
+              <div class="hud-value" id="scoreVal">0</div>
+            </div>
+            <div class="hud-metric">
+              <div class="hud-label">Elevation</div>
+              <div class="hud-value" id="heightVal">0.0 ft</div>
+            </div>
+            <div class="hud-metric">
+              <div class="hud-label">Best</div>
+              <div class="hud-value" id="bestVal">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-card">
+          <div class="stability-header">
+            <span>Structural Stability</span>
+            <span id="stabilityText">100%</span>
+          </div>
+          <div class="stability-track">
+            <div class="stability-fill" id="stabilityFill" data-level="good"></div>
+          </div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-label" style="margin-bottom: 8px;">Up Next in Studio</div>
+          <div class="next-wrap">
+            <div class="next-canvas-box">
+              <canvas id="nextPreviewCanvas" width="110" height="48"></canvas>
+            </div>
+            <div>
+              <div class="next-meta-title" id="nextName">Foam Board</div>
+              <div class="next-meta-tip" id="nextTip">Crisp 3/16" white foamcore</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-label">Architecture Studio Supplies</div>
+          <div class="supply-tags">
+            <span class="supply-tag">Foam Board</span>
+            <span class="supply-tag">Cardboard</span>
+            <span class="supply-tag">Basswood</span>
+            <span class="supply-tag">Scale Ruler</span>
+            <span class="supply-tag">Studio Laptop</span>
+            <span class="supply-tag">X-Acto Knife</span>
+            <span class="supply-tag">Model Stairs</span>
+            <span class="supply-tag">Blueprints</span>
+            <span class="supply-tag">Cutting Mat</span>
+            <span class="supply-tag">Sketchbook</span>
+          </div>
+        </div>
+
+        <div class="util-row">
+          <button type="button" class="util-btn" id="muteBtn">🔊 Sound On</button>
+          <button type="button" class="util-btn" id="resetMiniBtn">↻ Restart</button>
+        </div>
+        <div class="controls-hint">
+          Click / Tap canvas or press <strong>Space</strong> to drop · Reach 5 supplies for Piggy's hard hat!
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/materials.js"></script>
+  <script defer src="js/characters.js"></script>
+  <script defer src="js/backgrounds.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>
