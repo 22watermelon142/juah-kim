@@ -78,7 +78,6 @@
   const startBtn = document.getElementById('startBtn');
   const restartBtn = document.getElementById('restartBtn');
   const overTitleEl = document.getElementById('overTitle');
-  const overQuoteEl = document.getElementById('overQuote');
   const overScoreEl = document.getElementById('overScore');
   const overBlocksEl = document.getElementById('overBlocks');
   const overBestEl = document.getElementById('overBest');
@@ -238,7 +237,7 @@
     const topBlock = stack[stack.length - 1];
     const hoverHeight = topBlock.y - 142;
     const speed = cfg.swingSpeedBase + Math.min(blocksPlaced, 18) * cfg.swingSpeedStep;
-    const range = Math.min(width * 0.34, 155);
+    const range = Math.min(width * 0.28, 210);
 
     active = {
       id: mat.id,
@@ -343,8 +342,7 @@
 
     setTimeout(() => {
       if (mode !== 'gameover') return;
-      overTitleEl.textContent = blocksPlaced >= 10 ? 'Amazing Architecture!' : 'Timber!!';
-      overQuoteEl.textContent = cfg.collapseLines[Math.floor(Math.random() * cfg.collapseLines.length)];
+      overTitleEl.textContent = 'Game Over';
       overScoreEl.textContent = String(score);
       overBlocksEl.textContent = String(blocksPlaced);
       overBestEl.textContent = String(newBest);
@@ -744,9 +742,20 @@
   });
 
   window.addEventListener('resize', () => {
+    const oldWidth = width;
     resizeCanvas();
-    if (stack.length > 0 && mode === 'start') {
-      initTower();
+    const dx = (width - oldWidth) / 2;
+    if (stack.length > 0) {
+      if (mode === 'start') {
+        initTower();
+      } else {
+        for (let i = 0; i < stack.length; i++) stack[i].x += dx;
+        if (active) {
+          active.centerX = width / 2;
+          active.x += dx;
+          active.range = Math.min(width * 0.28, 210);
+        }
+      }
     }
   });
 

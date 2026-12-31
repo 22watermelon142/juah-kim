@@ -137,7 +137,7 @@ window.ArchBackgrounds = (function () {
   // =========================================================================
   function drawBrookingsHall(ctx, cx, groundY, w, time) {
     ctx.save();
-    const scale = Math.min(1.15, Math.max(0.68, w / 520));
+    const scale = Math.min(1.6, Math.max(0.7, w / 560));
     ctx.translate(cx, groundY);
     ctx.scale(scale, scale);
 
@@ -326,7 +326,7 @@ window.ArchBackgrounds = (function () {
   // =========================================================================
   function drawDanforthDorm(ctx, cx, groundY, w, time) {
     ctx.save();
-    const scale = Math.min(1.14, Math.max(0.68, w / 520));
+    const scale = Math.min(1.55, Math.max(0.7, w / 560));
     ctx.translate(cx, groundY);
     ctx.scale(scale, scale);
 
@@ -528,7 +528,7 @@ window.ArchBackgrounds = (function () {
   // =========================================================================
   function drawSamFoxWeil(ctx, cx, groundY, w, time) {
     ctx.save();
-    const scale = Math.min(1.14, Math.max(0.68, w / 520));
+    const scale = Math.min(1.55, Math.max(0.7, w / 560));
     ctx.translate(cx, groundY);
     ctx.scale(scale, scale);
 
